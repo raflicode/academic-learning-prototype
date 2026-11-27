@@ -1,0 +1,156 @@
+/* =========================================================
+   THEMES.CSS — Four Themes + Invariant Semantic Course Statuses
+   ========================================================= */
+
+:root {
+  /* Invariant Semantic Course Status Colors (Never overridden by theme) */
+  --status-completed-bg: #2B1FB8;
+  --status-completed-text: #FFFFFF;
+  --status-completed-border: #2B1FB8;
+  --status-completed-soft: #ECEAFE;
+
+  --status-progress-bg: linear-gradient(135deg, #8A63FA 0%, #6C6FE0 100%);
+  --status-progress-solid: #8A63FA;
+  --status-progress-text: #FFFFFF;
+  --status-progress-soft: #F3EEFF;
+
+  --status-available-bg: #FFFFFF;
+  --status-available-text: #31257A;
+  --status-available-border: #8A63FA;
+  --status-available-soft: #F5F3FF;
+
+  --status-locked-bg: #F1F3F6;
+  --status-locked-text: #64748B;
+  --status-locked-border: #94A3B8;
+  --status-locked-soft: #F8FAFC;
+
+  --spec-highlight: #F28B8B;
+  --spec-highlight-soft: #FFF1F1;
+
+  --success: #16A34A;
+  --success-soft: #DCFCE7;
+  --warning: #D97706;
+  --warning-soft: #FEF3C7;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+  --info: #0284C7;
+  --info-soft: #E0F2FE;
+
+  --radius-frame: 28px;
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.14);
+
+  --font-main: 'DM Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Poppins', 'DM Sans', sans-serif;
+}
+
+/* A. Ocean Breeze — Default (#093C5D, #3B7597, #6FD1D7, #5DF8D8) */
+[data-theme="ocean-breeze"] {
+  --outer-canvas: #D5EFF2;
+  --frame-border: #3B7597;
+  --inner-bg: #F4FAFB;
+  --sidebar-bg: #093C5D;
+  --sidebar-text: #E6F6F8;
+  --sidebar-muted: #98C6D8;
+  --sidebar-active-bg: rgba(111, 209, 215, 0.22);
+  --sidebar-active-text: #5DF8D8;
+
+  --primary: #093C5D;
+  --primary-hover: #0D517D;
+  --secondary: #3B7597;
+  --accent: #6FD1D7;
+  --accent-bright: #5DF8D8;
+  --primary-soft: #E3F6F8;
+
+  --surface: #FFFFFF;
+  --surface-alt: #EDF7F8;
+  --border-color: #D2E6EA;
+  --text-main: #0D2535;
+  --text-secondary: #3D5D70;
+  --text-muted: #678596;
+}
+
+/* B. Forest Green (#092328, #12544F, #2A835F, #8BBB92) */
+[data-theme="forest-green"] {
+  --outer-canvas: #D6E8DB;
+  --frame-border: #2A835F;
+  --inner-bg: #F5F9F6;
+  --sidebar-bg: #092328;
+  --sidebar-text: #E9F5EE;
+  --sidebar-muted: #9AC2AA;
+  --sidebar-active-bg: rgba(139, 187, 146, 0.22);
+  --sidebar-active-text: #8BBB92;
+
+  --primary: #12544F;
+  --primary-hover: #0E423E;
+  --secondary: #2A835F;
+  --accent: #8BBB92;
+  --accent-bright: #8BBB92;
+  --primary-soft: #E5F3EC;
+
+  --surface: #FFFFFF;
+  --surface-alt: #EEF6F1;
+  --border-color: #D2E4D9;
+  --text-main: #0D2622;
+  --text-secondary: #365950;
+  --text-muted: #618278;
+}
+
+/* C. Sage Neutral (#8B9A6E, #F7F2EB, #EAE2D6, #EEEEEE) */
+[data-theme="sage-neutral"] {
+  --outer-canvas: #EAE2D6;
+  --frame-border: #8B9A6E;
+  --inner-bg: #F7F2EB;
+  --sidebar-bg: #4A5438;
+  --sidebar-text: #F7F2EB;
+  --sidebar-muted: #CFD6C0;
+  --sidebar-active-bg: rgba(247, 242, 235, 0.2);
+  --sidebar-active-text: #FFFFFF;
+
+  --primary: #6E7D52;
+  --primary-hover: #5A6742;
+  --secondary: #8B9A6E;
+  --accent: #C7D1B4;
+  --accent-bright: #8B9A6E;
+  --primary-soft: #EEF1E6;
+
+  --surface: #FFFFFF;
+  --surface-alt: #EFEAE1;
+  --border-color: #DDD5C7;
+  --text-main: #2A2E23;
+  --text-secondary: #535948;
+  --text-muted: #79806C;
+}
+
+/* D. Original Violet (myWallet Visual Reference: #FFC4BE, #8B6CFA, #FDF5F3, #8A63FA, #2B1FB8, #6C6FE0, #F28B8B) */
+[data-theme="original-violet"] {
+  --outer-canvas: #FFC4BE;
+  --frame-border: #8B6CFA;
+  --inner-bg: #FDF5F3;
+  --sidebar-bg: #2B1FB8;
+  --sidebar-text: #F5F3FF;
+  --sidebar-muted: #BDB8F5;
+  --sidebar-active-bg: rgba(138, 99, 250, 0.28);
+  --sidebar-active-text: #FFFFFF;
+
+  --primary: #8A63FA;
+  --primary-hover: #7449F5;
+  --secondary: #6C6FE0;
+  --accent: #F28B8B;
+  --accent-bright: #D6F2EF;
+  --primary-soft: #F2EDFF;
+
+  --surface: #FFFFFF;
+  --surface-alt: #FAF0EE;
+  --border-color: #E8D9E6;
+  --text-main: #1F184B;
+  --text-secondary: #4E477A;
+  --text-muted: #7B74A3;
+}

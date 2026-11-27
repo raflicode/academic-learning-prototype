@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Learning Roadmap — Pemetaan Perjalanan Belajar Mahasiswa (Tim CAH SIP • STACK 2026)</title>
+  
+  <!-- Google Fonts: Poppins & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            salmonCanvas: '#FFC4BE',
+            warmCanvas: '#FDF5F3',
+            vividViolet: '#8A63FA',
+            violetBorder: '#8B6CFA',
+            deepIndigo: '#2B1FB8',
+            indigoLayer: '#2A1FC4',
+            periwinkle: '#6C6FE0',
+            coralPink: '#F28B8B',
+            lightPink: '#FAD0D0',
+            magentaAccent: '#A12BD0',
+            mintSoft: '#D6F2EF',
+          },
+          boxShadow: {
+            'soft-card': '0 8px 24px -4px rgba(43, 31, 184, 0.06), 0 2px 6px -1px rgba(138, 99, 250, 0.04)',
+            'frame': '0 24px 60px -12px rgba(138, 99, 250, 0.25)',
+            'coral-glow': '0 0 0 3px rgba(242, 139, 139, 0.45), 0 10px 25px -5px rgba(242, 139, 139, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React, ReactDOM & Babel -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #FFC4BE;
+      color: #1E1B3A;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Poppins', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(138, 99, 250, 0.28);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(138, 99, 250, 0.5);
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .animate-dash {
+      animation: dashFlow 1.8s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-3 md:p-6 flex items-stretch justify-center">
+  <div id="root" class="w-full flex"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo } = React;
+
+    // =========================================================================
+    // SISTEM IKON SVG INLINE
+    // =========================================================================
+    const Icon = ({ name, size = 18, className = "", strokeWidth = 2 }) => {
+      const props = {
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        className
+      };
+
+      switch (name) {
+        case 'dashboard':
+          return <svg {...props}><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>;
+        case 'git-branch':
+          return <svg {...props}><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>;
+        case 'graduation':
+          return <svg {...props}><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>;
+        case 'compass':
+          return <svg {...props}><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>;
+        case 'award':
+          return <svg {...props}><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>;
+        case 'settings':
+          return <svg {...props}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>;
+        case 'log-out':
+          return <svg {...props}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>;
+        case 'search':
+          return <svg {...props}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>;
+        case 'bell':
+          return <svg {...props}><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>;
+        case 'arrow-right':
+          return <svg {...props}><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>;
+        case 'check':
+          return <svg {...props}><polyline points="20 6 9 17 4 12"/></svg>;
+        case 'check-circle':
+          return <svg {...props}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>;
+        case 'unlock':
+          return <svg {...props}><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>;
+        case 'lock':
+          return <svg {...props}><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>;
+        case 'progress-ring':
+          return (
+            <svg {...props}>
+              <circle cx="12" cy="12" r="9" strokeOpacity="0.35" />
+              <path d="M12 3a9 9 0 0 1 9 9" />
+            </svg>
+          );
+        case 'zoom-in':
+          return <svg {...props}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>;
+        case 'zoom-out':
+          return <svg {...props}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>;
+        case 'maximize':
+          return <svg {...props}><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>;
+        case 'info':
+          return <svg {...props}><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>;
+        case 'book':
+          return <svg {...props}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>;
+        case 'layers':
+          return <svg {...props}><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>;
+        case 'shield-check':
+          return <svg {...props}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>;
+        case 'alert-circle':
+          return <svg {...props}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>;
+        case 'plus':
+          return <svg {...props}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>;
+        case 'edit':
+          return <svg {...props}><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>;
+        case 'x':
+          return <svg {...props}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>;
+        case 'sparkles':
+          return <svg {...props}><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>;
+        case 'user':
+          return <svg {...props}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>;
+        case 'refresh':
+          return <svg {...props}><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>;
+        case 'upload-cloud':
+          return <svg {...props}><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>;
+        default:
+          return <svg {...props}><circle cx="12" cy="12" r="8"/></svg>;
+      }
+    };
+
+    // =========================================================================
+    // DATA KURIKULUM SAMPEL (100% Bahasa Indonesia & Konsisten di Semua Layar)
+    // =========================================================================
+    const INITIAL_COURSES = [
+      {
+        id: 'IS101',
+        code: 'IS101',
+        title: 'Pengantar Pemrograman',
+        semester: 1,
+        credits: 3,
+        prerequisites: [],
+        status: 'Selesai',
+        competencies: ['Dasar Pemrograman'],
+        description: 'Konsep dasar pemrograman meliputi variabel, struktur kontrol percabangan dan perulangan, fungsi modular, serta pemecahan masalah algoritmik menggunakan Python.',
+        validationStatus: 'Tervalidasi',
+        validatorComment: 'Fondasi inti Semester 1 telah sesuai dengan acuan kurikulum IS2020.'
+      },
+      {
+        id: 'IS102',
+        code: 'IS102',
+        title: 'Matematika Diskrit',
+        semester: 1,
+        credits: 3,
+        prerequisites: [],
+        status: 'Selesai',
+        competencies: ['Berpikir Analitis'],
+        description: 'Logika proposisional, teori himpunan, kombinatorika, teori graf, dan teknik pembuktian matematis yang esensial untuk ilmu komputasi dan pemodelan data.',
+        validationStatus: 'Tervalidasi',
+        validatorComment: 'Kesesuaian prasyarat menuju Struktur Data telah diverifikasi.'
+      },
+      {
+        id: 'IS201',
+        code: 'IS201',
+        title: 'Dasar-Dasar Basis Data',
+        semester: 2,
+        credits: 3,
+        prerequisites: ['IS101'],
+        status: 'Sedang Diambil',
+        competencies: ['Manajemen Basis Data'],
+        description: 'Perancangan basis data relasional, pemodelan Entity-Relationship (ERD), normalisasi skema, kueri SQL kompleks, dan integritas transaksi.',
+        validationStatus: 'Tervalidasi',
+        validatorComment: 'Capaian praktikum SQL selaras dengan tonggak Manajemen Basis Data.'
+      },
+      {
+        id: 'IS202',
+        code: 'IS202',
+        title: 'Statistika Komputasi',
+        semester: 2,
+        credits: 3,
+        prerequisites: [],
+        status: 'Tersedia',
+        competencies: ['Analisis Data'],
+        description: 'Distribusi probabilitas, pengujian hipotesis, pemodelan regresi, dan inferensi statistik berbasis komputasi untuk dataset berskala besar.',
+        validationStatus: 'Menunggu Validasi',
+        validatorComment: 'Perlu pengecekan irisan materi regresi dengan IS302 Analitik Data.'
+      },
+      {
+        id: 'IS203',
+        code: 'IS203',
+        title: 'Struktur Data',
+        semester: 2,
+        credits: 4,
+        prerequisites: ['IS101', 'IS102'],
+        status: 'Tersedia',
+        competencies: ['Dasar Pemrograman', 'Berpikir Analitis'],
+        description: 'Implementasi array, linked list, stack, queue, pohon (tree), tabel hash, penelusuran graf, serta analisis kompleksitas waktu dan ruang.',
+        validationStatus: 'Tervalidasi',
+        validatorComment: 'Prasyarat ganda IS101 dan IS102 sudah tepat.'
+      },
+      {
+        id: 'IS301',
+        code: 'IS301',
+        title: 'Pengembangan Web',
+        semester: 3,
+        credits: 3,
+        prerequisites: ['IS101'],
+        status: 'Tersedia',
+        competencies: ['Pengembangan Perangkat Lunak'],
+        description: 'Arsitektur aplikasi web modern client-server, HTML/CSS semantik, antarmuka responsif, integrasi REST API, dan pengelolaan state aplikasi.',
+        validationStatus: 'Menunggu Validasi',
+        validatorComment: 'Meninjau rekomendasi integrasi basis data pada proyek akhir.'
+      },
+      {
+        id: 'IS302',
+        code: 'IS302',
+        title: 'Analitik Data',
+        semester: 3,
+        credits: 3,
+        prerequisites: ['IS201', 'IS202'],
+        status: 'Terkunci',
+        competencies: ['Analisis Data'],
+        description: 'Eksplorasi data end-to-end, pembersihan pipeline data, visualisasi interaktif, serta pemodelan prediktif untuk mendukung keputusan bisnis.',
+        validationStatus: 'Tervalidasi',
+        validatorComment: 'Wajib menguasai SQL (IS201) dan statistika (IS202) terlebih dahulu.'
+      },
+      {
+        id: 'IS401',
+        code: 'IS401',
+        title: 'Rekayasa Perangkat Lunak',
+        semester: 4,
+        credits: 4,
+        prerequisites: ['IS301', 'IS203'],
+        status: 'Terkunci',
+        competencies: ['Pengembangan Perangkat Lunak'],
+        description: 'Siklus hidup pengembangan perangkat lunak Agile, pola arsitektur sistem, pengujian otomatis, alur CI/CD, dan proyek rekayasa tim.',
+        validationStatus: 'Perlu Revisi',
+        validatorComment: 'Mohon perjelas rubrik penilaian pada kompetensi Pengembangan Perangkat Lunak.'
+      }
+    ];
+
+    const INITIAL_TRACKS = {
+      'Data & Analitik': {
+        id: 'Data & Analitik',
+        name: 'Data & Analitik',
+        tagline: 'Mengolah data mentah organisasi menjadi wawasan strategis dan model prediktif.',
+        outcomes: ['Analis Data', 'Pengembang BI', 'Insinyur Analitik'],
+        mandatory: ['IS201', 'IS202', 'IS203', 'IS302'],
+        elective: ['IS301'],
+      },
+      'Pengembangan Perangkat Lunak': {
+        id: 'Pengembangan Perangkat Lunak',
+        name: 'Pengembangan Perangkat Lunak',
+        tagline: 'Merancang, membangun, dan meluncurkan sistem perangkat lunak modern yang andal.',
+        outcomes: ['Full-Stack Developer', 'Software Engineer', 'Arsitek Sistem'],
+        mandatory: ['IS203', 'IS301', 'IS401'],
+        elective: ['IS201'],
+      }
+    };
+
+    const COMPETENCY_DEFINITIONS = [
+      {
+        id: 'Dasar Pemrograman',
+        name: 'Dasar Pemrograman',
+        description: 'Menulis kode yang bersih, terstruktur, dan modular menggunakan algoritma dasar serta struktur kontrol.',
+        requiredCourses: ['IS101'],
+        validationStatus: 'Tervalidasi',
+        note: 'Terbuka setelah menyelesaikan Pengantar Pemrograman (IS101).'
+      },
+      {
+        id: 'Berpikir Analitis',
+        name: 'Berpikir Analitis',
+        description: 'Menerapkan logika formal, struktur diskrit, dan penalaran kuantitatif untuk memecahkan masalah kompleks.',
+        requiredCourses: ['IS102'],
+        validationStatus: 'Tervalidasi',
+        note: 'Terbuka setelah menyelesaikan Matematika Diskrit (IS102).'
+      },
+      {
+        id: 'Manajemen Basis Data',
+        name: 'Manajemen Basis Data',
+        description: 'Merancang skema relasional ternormalisasi, menyusun kueri SQL kompleks, dan menjaga integritas data.',
+        requiredCourses: ['IS201'],
+        validationStatus: 'Tervalidasi',
+        note: 'Terbuka setelah menyelesaikan Dasar-Dasar Basis Data (IS201).'
+      },
+      {
+        id: 'Analisis Data',
+        name: 'Analisis Data',
+        description: 'Membersihkan, menganalisis, memvisualisasikan, dan menarik kesimpulan statistik dari dataset nyata.',
+        requiredCourses: ['IS202', 'IS302'],
+        validationStatus: 'Menunggu Validasi',
+        note: 'Terbuka setelah menyelesaikan Statistika Komputasi (IS202) dan Analitik Data (IS302).'
+      },
+      {
+        id: 'Pengembangan Perangkat Lunak',
+        name: 'Pengembangan Perangkat Lunak',
+        description: 'Membangun, menguji, dan menerapkan aplikasi perangkat lunak terukur sesuai praktik rekayasa modern.',
+        requiredCourses: ['IS301', 'IS401'],
+        validationStatus: 'Perlu Revisi',
+        note: 'Terbuka setelah menyelesaikan Pengembangan Web (IS301) dan Rekayasa Perangkat Lunak (IS401).'
+      }
+    ];
+
+    // Fungsi pembantu: Menghitung ulang status Terkunci/Tersedia berdasarkan prasyarat
+    function recomputeCourseStates(coursesList) {
+      const statusMap = {};
+      coursesList.forEach(c => { statusMap[c.id] = c.status; });
+
+      return coursesList.map(course => {
+        if (course.prerequisites.length === 0) {
+          return {
+            ...course,
+            status: course.status === 'Terkunci' ? 'Tersedia' : course.status,
+            lockReason: ''
+          };
+        }
+        const unmetPrereqs = course.prerequisites.filter(pid => statusMap[pid] !== 'Selesai');
+        if (unmetPrereqs.length > 0) {
+          const names = unmetPrereqs.map(pid => {
+            const found = coursesList.find(c => c.id === pid);
+            return found ? found.title : pid;
+          });
+          return {
+            ...course,
+            status: 'Terkunci',
+            lockReason: `Selesaikan ${names.join(' dan ')}`
+          };
+        } else {
+          return {
+            ...course,
+            status: course.status === 'Terkunci' ? 'Tersedia' : course.status,
+            lockReason: ''
+          };
+        }
+      });
+    }
+
+    // =========================================================================
+    // KOMPONEN GRAFIK MINI & KARTU HERO TUMPUK (Sesuai Referensi Visual)
+    // =========================================================================
+    const MiniSparkline = ({ color = "#8A63FA" }) => (
+      <svg width="68" height="32" viewBox="0 0 68 32" fill="none">
+        <defs>
+          <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={color} stopOpacity="0.0" />
+          </linearGradient>
+        </defs>
+        <path d="M2 24 C 12 22, 16 12, 26 15 C 36 18, 42 7, 52 10 C 58 12, 62 5, 66 4 L 66 30 L 2 30 Z" fill="url(#sparkGrad)" />
+        <path d="M2 24 C 12 22, 16 12, 26 15 C 36 18, 42 7, 52 10 C 58 12, 62 5, 66 4" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="66" cy="4" r="3" fill="#F28B8B" />
+      </svg>
+    );
+
+    const MiniBars = () => (
+      <svg width="64" height="32" viewBox="0 0 64 32" fill="none">
+        <rect x="4" y="16" width="8" height="14" rx="3" fill="#FAD0D0" />
+        <rect x="16" y="10" width="8" height="20" rx="3" fill="#6C6FE0" />
+        <rect x="28" y="14" width="8" height="16" rx="3" fill="#D6F2EF" />
+        <rect x="40" y="5" width="8" height="25" rx="3" fill="#8A63FA" />
+        <rect x="52" y="12" width="8" height="18" rx="3" fill="#F28B8B" />
+      </svg>
+    );
+
+    const MiniDonut = ({ percent = 40 }) => {
+      const r = 12;
+      const c = 2 * Math.PI * r;
+      const offset = c - (percent / 100) * c;
+      return (
+        <svg width="36" height="36" viewBox="0 0 36 36">
+          <circle cx="18" cy="18" r={r} fill="none" stroke="#FAD0D0" strokeWidth="4.5" />
+          <circle
+            cx="18" cy="18" r={r} fill="none" stroke="#8A63FA" strokeWidth="4.5"
+            strokeDasharray={c} strokeDashoffset={offset} strokeLinecap="round"
+            transform="rotate(-90 18 18)"
+          />
+        </svg>
+      );
+    };
+
+    const HeroStackedDonutCard = ({ completedCount, totalCount, onNavigate, label = "Progres Kurikulum", subLabel, buttonText = "Lihat Rincian" }) => {
+      const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+      const radius = 44;
+      const circumference = 2 * Math.PI * radius;
+      const dashOffset = circumference - (pct / 100) * circumference;
+
+      return (
+        <div className="relative pt-4 pb-1 select-none">
+          {/* Lapisan 3 (paling belakang - indigo tua) */}
+          <div className="absolute top-0 left-5 right-5 h-16 rounded-[18px] bg-[#2A1FC4] opacity-85 transform -translate-y-0.5"></div>
+          {/* Lapisan 2 (tengah - periwinkle lembut) */}
+          <div className="absolute top-2 left-2.5 right-2.5 h-16 rounded-[18px] bg-[#6C6FE0] opacity-90"></div>
+          {/* Kartu Utama Depan */}
+          <div className="relative rounded-[18px] bg-gradient-to-br from-[#3426C9] via-[#4C3AE3] to-[#7B56F9] p-5 text-white shadow-lg flex items-center justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-white/95 mb-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F28B8B]"></span>
+                {label}
+              </span>
+              <h3 className="text-lg font-bold leading-snug">Capaian Studi</h3>
+              <p className="text-xs text-white/85 mt-1">
+                {subLabel || (
+                  <>
+                    <strong className="text-white font-semibold">{completedCount} dari {totalCount}</strong> mata kuliah selesai
+                  </>
+                )}
+              </p>
+              <button
+                onClick={onNavigate}
+                className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold bg-white text-[#2B1FB8] px-3.5 py-1.5 rounded-full hover:bg-[#FAD0D0] transition cursor-pointer"
+              >
+                {buttonText}
+                <Icon name="arrow-right" size={13} />
+              </button>
+            </div>
+
+            {/* Cincin Donat Coral-Pink */}
+            <div className="relative flex-shrink-0 w-28 h-28 flex items-center justify-center">
+              <svg className="w-28 h-28 transform -rotate-90" viewBox="0 0 110 110">
+                <circle
+                  cx="55" cy="55" r={radius}
+                  fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="10"
+                />
+                <circle
+                  cx="55" cy="55" r={radius}
+                  fill="none" stroke="#F28B8B" strokeWidth="10"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={dashOffset}
+                  strokeLinecap="round"
+                  className="transition-all duration-700 ease-out"
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-2xl font-extrabold font-display tracking-tight">{pct}%</span>
+                <span className="text-[10px] uppercase tracking-wider text-white/80 font-semibold">Selesai</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const SmoothLineChart = ({ unlockedCount, totalCount }) => {
+      const currentPct = Math.round((unlockedCount / totalCount) * 100);
+      const points = [
+        { x: 32, y: 98, label: 'Sem 1', val: '40%' },
+        { x: 112, y: 74, label: 'Sem 2', val: `${Math.max(currentPct, 40)}%` },
+        { x: 192, y: 46, label: 'Sem 3', val: '80%' },
+        { x: 272, y: 22, label: 'Sem 4', val: '100%' },
+      ];
+      return (
+        <div className="w-full overflow-hidden">
+          <svg viewBox="0 0 305 135" className="w-full h-36">
+            <defs>
+              <linearGradient id="lineArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#8A63FA" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#8A63FA" stopOpacity="0.0" />
+              </linearGradient>
+            </defs>
+            {[25, 55, 85, 112].map((y, idx) => (
+              <line key={idx} x1="20" y1={y} x2="288" y2={y} stroke="#EFEAF8" strokeDasharray="3 3" strokeWidth="1" />
+            ))}
+            <path
+              d="M 32 98 C 68 89, 82 80, 112 74 C 142 68, 162 54, 192 46 C 222 38, 246 28, 272 22 L 272 112 L 32 112 Z"
+              fill="url(#lineArea)"
+            />
+            <path
+              d="M 32 98 C 68 89, 82 80, 112 74 C 142 68, 162 54, 192 46 C 222 38, 246 28, 272 22"
+              fill="none" stroke="#8A63FA" strokeWidth="3" strokeLinecap="round"
+            />
+            {points.map((pt, idx) => (
+              <g key={idx}>
+                <circle cx={pt.x} cy={pt.y} r="6" fill="#FFFFFF" stroke={idx <= 1 ? "#2B1FB8" : "#F28B8B"} strokeWidth="3" />
+                <text x={pt.x} y="128" textAnchor="middle" fontSize="10" fontWeight="600" fill="#6E6A85">{pt.label}</text>
+                <text x={pt.x} y={pt.y - 11} textAnchor="middle" fontSize="10" fontWeight="700" fill="#2B1FB8">{pt.val}</text>
+              </g>
+            ))}
+          </svg>
+        </div>
+      );
+    };
+
+    const GroupedSemesterBarChart = ({ courses }) => {
+      const semesters = [1, 2, 3, 4].map(sem => {
+        const list = courses.filter(c => c.semester === sem);
+        return {
+          sem: `Sem ${sem}`,
+          completed: list.filter(c => c.status === 'Selesai').length,
+          activeOrAvail: list.filter(c => c.status === 'Sedang Diambil' || c.status === 'Tersedia').length,
+          locked: list.filter(c => c.status === 'Terkunci').length,
+        };
+      });
+
+      return (
+        <div>
+          <div className="flex flex-wrap items-center gap-4 text-[11px] font-medium text-gray-500 mb-3">
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#2B1FB8]"></span>Selesai</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#8A63FA]"></span>Sedang Diambil / Tersedia</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#F28B8B]"></span>Terkunci</span>
+          </div>
+          <div className="grid grid-cols-4 gap-3 items-end h-32 pt-4 px-2 bg-[#FDF5F3] rounded-[12px] border border-[#EFE7F6]">
+            {semesters.map((s, i) => (
+              <div key={i} className="flex flex-col items-center h-full justify-end pb-2">
+                <div className="flex items-end gap-1.5 h-20">
+                  <div
+                    style={{ height: `${Math.max(s.completed * 26, 4)}px` }}
+                    className="w-3.5 rounded-t-md bg-[#2B1FB8] transition-all duration-500"
+                    title={`Selesai: ${s.completed}`}
+                  ></div>
+                  <div
+                    style={{ height: `${Math.max(s.activeOrAvail * 26, 4)}px` }}
+                    className="w-3.5 rounded-t-md bg-[#8A63FA] transition-all duration-500"
+                    title={`Sedang Diambil/Tersedia: ${s.activeOrAvail}`}
+                  ></div>
+                  <div
+                    style={{ height: `${Math.max(s.locked * 26, 4)}px` }}
+                    className="w-3.5 rounded-t-md bg-[#F28B8B] transition-all duration-500"
+                    title={`Terkunci: ${s.locked}`}
+                  ></div>
+                </div>
+                <span className="text-[11px] font-bold text-[#1E1B3A] mt-2">{s.sem}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // KOMPONEN LENCANA STATUS (Selalu Ikon + Label Teks, Tidak Pernah Warna Saja)
+    // =========================================================================
+    const StatusBadge = ({ status, size = "sm" }) => {
+      const base = size === "xs"
+        ? "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide"
+        : "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tracking-wide";
+
+      if (status === 'Selesai') {
+        return (
+          <span className={`${base} bg-[#2B1FB8] text-white shadow-xs`}>
+            <Icon name="check" size={size === "xs" ? 11 : 13} strokeWidth={2.6} />
+            <span>Selesai</span>
+          </span>
+        );
+      }
+      if (status === 'Sedang Diambil') {
+        return (
+          <span className={`${base} bg-gradient-to-r from-[#6C6FE0] to-[#8A63FA] text-white shadow-xs`}>
+            <Icon name="progress-ring" size={size === "xs" ? 11 : 13} strokeWidth={2.5} />
+            <span>Sedang Diambil</span>
+          </span>
+        );
+      }
+      if (status === 'Tersedia') {
+        return (
+          <span className={`${base} bg-white text-[#8A63FA] border border-[#8A63FA]`}>
+            <Icon name="unlock" size={size === "xs" ? 11 : 13} strokeWidth={2.3} />
+            <span>Tersedia</span>
+          </span>
+        );
+      }
+      return (
+        <span className={`${base} bg-gray-200/90 text-gray-600 border border-dashed border-gray-400`}>
+          <Icon name="lock" size={size === "xs" ? 11 : 13} strokeWidth={2.2} />
+          <span>Terkunci</span>
+        </span>
+      );
+    };
+
+    const ValidationBadge = ({ status }) => {
+      if (status === 'Tervalidasi') {
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D6F2EF] text-[#11645B]">
+            <Icon name="shield-check" size={12} /> Tervalidasi
+          </span>
+        );
+      }
+      if (status === 'Perlu Revisi') {
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FAD0D0] text-[#9E2A2B]">
+            <Icon name="alert-circle" size={12} /> Perlu Revisi
+          </span>
+        );
+      }
+      return (
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EFEAFE] text-[#6C6FE0]">
+          <Icon name="progress-ring" size={12} /> Menunggu Validasi
+        </span>
+      );
+    };
+
+    // =========================================================================
+    // KOMPONEN UTAMA: POHON KEAHLIAN INTERAKTIF (HERO VIEW)
+    // =========================================================================
+    const SkillTreeView = ({
+      courses,
+      tracks,
+      selectedTrack,
+      setSelectedTrack,
+      selectedCourseId,
+      setSelectedCourseId,
+      onToggleCourseStatus,
+      readOnly = false,
+      showLockReasonsOnNodes = true,
+      searchQuery = ""
+    }) => {
+      const [zoom, setZoom] = useState(1);
+      const [pan, setPan] = useState({ x: 0, y: 0 });
+      const [isDragging, setIsDragging] = useState(false);
+      const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+      const [semesterFilter, setSemesterFilter] = useState('Semua');
+      const [statusFilter, setStatusFilter] = useState('Semua');
+      const [hoveredCourseId, setHoveredCourseId] = useState(null);
+
+      // Tata letak 4 kolom semester (S1 -> S2 -> S3 -> S4) yang rapi
+      const NODE_WIDTH = 228;
+      const NODE_HEIGHT = 132;
+      const COL_X = { 1: 38, 2: 332, 3: 626, 4: 920 };
+
+      const nodePositions = useMemo(() => {
+        const semCounters = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        const pos = {};
+        courses.forEach(course => {
+          const sem = course.semester || 1;
+          const idx = semCounters[sem] || 0;
+          semCounters[sem] = idx + 1;
+          const totalInSem = courses.filter(c => c.semester === sem).length;
+          const totalHeight = totalInSem * 162;
+          const startY = Math.max(52, (560 - totalHeight) / 2 + 24);
+          pos[course.id] = {
+            x: COL_X[sem] || 38 + (sem - 1) * 294,
+            y: startY + idx * 170
+          };
+        });
+        return pos;
+      }, [courses]);
+
+      const activeTrackObj = selectedTrack !== 'Semua' ? tracks[selectedTrack] : null;
+
+      const getTrackRole = (courseId) => {
+        if (!activeTrackObj) return null;
+        if (activeTrackObj.mandatory.includes(courseId)) return 'Wajib';
+        if (activeTrackObj.elective.includes(courseId)) return 'Pilihan';
+        return 'Dimmed';
+      };
+
+      const matchesFilters = (course) => {
+        if (semesterFilter !== 'Semua' && String(course.semester) !== semesterFilter) return false;
+        if (statusFilter !== 'Semua' && course.status !== statusFilter) return false;
+        if (searchQuery.trim() !== '') {
+          const q = searchQuery.toLowerCase();
+          const matchCode = course.code.toLowerCase().includes(q);
+          const matchTitle = course.title.toLowerCase().includes(q);
+          const matchComp = course.competencies.some(c => c.toLowerCase().includes(q));
+          if (!matchCode && !matchTitle && !matchComp) return false;
+        }
+        return true;
+      };
+
+      const selectedCourse = courses.find(c => c.id === selectedCourseId) || courses[0];
+
+      // Daftar mata kuliah lanjutan yang terbuka setelah selectedCourse
+      const nextCourses = useMemo(() => {
+        if (!selectedCourse) return [];
+        return courses.filter(c => c.prerequisites.includes(selectedCourse.id));
+      }, [courses, selectedCourse]);
+
+      const handleMouseDown = (e) => {
+        if (e.target.closest('.skill-node-card')) return;
+        setIsDragging(true);
+        setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
+      };
+      const handleMouseMove = (e) => {
+        if (!isDragging) return;
+        setPan({ x: e.clientX - dragStart.x, y: e.clientY - dragStart.y });
+      };
+      const handleMouseUp = () => setIsDragging(false);
+
+      const handleFitToView = () => {
+        setZoom(1);
+        setPan({ x: 0, y: 0 });
+      };
+
+      return (
+        <div className="flex flex-col gap-4">
+          {/* Bilah Kontrol Atas: Jalur Peminatan, Filter Semester/Status, dan Zoom */}
+          <div className="bg-white rounded-[16px] p-4 shadow-soft-card border border-[#EFE7F6] flex flex-wrap items-center justify-between gap-3">
+            {/* Pemilih Jalur Peminatan */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
+                <Icon name="compass" size={14} className="text-[#8A63FA]" /> Jalur Peminatan:
+              </span>
+              {['Semua', 'Data & Analitik', 'Pengembangan Perangkat Lunak'].map(trackName => {
+                const isActive = selectedTrack === trackName;
+                return (
+                  <button
+                    key={trackName}
+                    onClick={() => setSelectedTrack(trackName)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                      isActive
+                        ? 'bg-[#8A63FA] text-white shadow-sm'
+                        : 'bg-[#FDF5F3] text-[#1E1B3A] hover:bg-[#FAD0D0]/60 border border-[#E6DDF5]'
+                    }`}
+                  >
+                    {trackName === 'Semua' ? 'Semua Mata Kuliah' : trackName}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Filter Semester, Filter Status & Kontrol Zoom */}
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={semesterFilter}
+                onChange={e => setSemesterFilter(e.target.value)}
+                className="text-xs font-semibold bg-[#FDF5F3] border border-[#E6DDF5] rounded-full px-3 py-1.5 text-[#1E1B3A] focus:outline-none focus:border-[#8A63FA]"
+              >
+                <option value="Semua">Semester: Semua (S1–S4)</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+              </select>
+
+              <select
+                value={statusFilter}
+                onChange={e => setStatusFilter(e.target.value)}
+                className="text-xs font-semibold bg-[#FDF5F3] border border-[#E6DDF5] rounded-full px-3 py-1.5 text-[#1E1B3A] focus:outline-none focus:border-[#8A63FA]"
+              >
+                <option value="Semua">Status: Semua</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Sedang Diambil">Sedang Diambil</option>
+                <option value="Tersedia">Tersedia</option>
+                <option value="Terkunci">Terkunci</option>
+              </select>
+
+              <div className="flex items-center bg-[#FDF5F3] border border-[#E6DDF5] rounded-full p-0.5">
+                <button
+                  onClick={() => setZoom(z => Math.max(0.7, +(z - 0.1).toFixed(2)))}
+                  className="p-1.5 rounded-full hover:bg-white text-[#2B1FB8] transition cursor-pointer"
+                  title="Perkecil Tampilan"
+                >
+                  <Icon name="zoom-out" size={15} />
+                </button>
+                <span className="text-[11px] font-bold px-2 text-[#1E1B3A]">{Math.round(zoom * 100)}%</span>
+                <button
+                  onClick={() => setZoom(z => Math.min(1.25, +(z + 0.1).toFixed(2)))}
+                  className="p-1.5 rounded-full hover:bg-white text-[#2B1FB8] transition cursor-pointer"
+                  title="Perbesar Tampilan"
+                >
+                  <Icon name="zoom-in" size={15} />
+                </button>
+                <button
+                  onClick={handleFitToView}
+                  className="px-2.5 py-1 text-[11px] font-bold rounded-full hover:bg-white text-[#8A63FA] transition cursor-pointer flex items-center gap-1"
+                  title="Reset Tampilan (Fit-to-View)"
+                >
+                  <Icon name="maximize" size={13} /> Reset Tampilan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Legenda Status & Catatan Eksplorasi */}
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold text-gray-500 mr-1">LEGENDA STATUS:</span>
+              <StatusBadge status="Selesai" size="xs" />
+              <StatusBadge status="Sedang Diambil" size="xs" />
+              <StatusBadge status="Tersedia" size="xs" />
+              <StatusBadge status="Terkunci" size="xs" />
+              {selectedTrack !== 'Semua' && (
+                <>
+                  <span className="text-gray-300 mx-1">|</span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F28B8B] text-white">
+                    Wajib
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white text-[#D95D5D] border border-[#F28B8B]">
+                    Pilihan
+                  </span>
+                </>
+              )}
+            </div>
+            <p className="text-[11px] text-[#6E6A85] flex items-center gap-1.5 bg-white/90 px-3 py-1 rounded-full border border-[#EFE7F6]">
+              <Icon name="info" size={13} className="text-[#8A63FA] flex-shrink-0" />
+              <span>Pemilihan jalur peminatan bersifat eksplorasi simulasi saja dan tidak mengubah data akademik resmi / KRS.</span>
+            </p>
+          </div>
+
+          {/* Kanvas Pohon Keahlian (Kiri) + Panel Detail Mata Kuliah (Kanan) */}
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+            {/* Viewport Kanvas Pohon Keahlian (8 kolom) */}
+            <div
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseUp}
+              className="xl:col-span-8 relative bg-white rounded-[20px] border border-[#E6DDF5] shadow-soft-card overflow-hidden select-none min-h-[610px] cursor-grab active:cursor-grabbing"
+              style={{
+                backgroundImage: 'radial-gradient(#E3DAFA 1.25px, transparent 1.25px)',
+                backgroundSize: '22px 22px'
+              }}
+            >
+              <div
+                style={{
+                  transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+                  transformOrigin: 'top left',
+                  width: '1190px',
+                  height: '605px'
+                }}
+                className="relative transition-transform duration-75"
+              >
+                {/* Label Kolom Semester */}
+                {[1, 2, 3, 4].map(sem => (
+                  <div
+                    key={sem}
+                    style={{ left: `${COL_X[sem]}px`, width: `${NODE_WIDTH}px` }}
+                    className="absolute top-3 flex items-center justify-between px-3.5 py-1.5 rounded-full bg-[#FDF5F3] border border-[#E9E1F8]"
+                  >
+                    <span className="text-xs font-extrabold text-[#2B1FB8] font-display">Semester {sem}</span>
+                    <span className="text-[10px] font-semibold text-[#8A63FA]">
+                      {sem <= 2 ? 'Tahun Pertama' : 'Tahun Kedua'}
+                    </span>
+                  </div>
+                ))}
+
+                {/* Garis Konektor Prasyarat SVG Cubic-Bezier */}
+                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1190 605">
+                  <defs>
+                    <marker id="arrow-completed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                      <path d="M0,0 L8,4 L0,8 Z" fill="#2B1FB8" />
+                    </marker>
+                    <marker id="arrow-available" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                      <path d="M0,0 L8,4 L0,8 Z" fill="#8A63FA" />
+                    </marker>
+                    <marker id="arrow-locked" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                      <path d="M0,0 L8,4 L0,8 Z" fill="#B8B3C8" />
+                    </marker>
+                    <marker id="arrow-coral" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                      <path d="M0,0 L8,4 L0,8 Z" fill="#F28B8B" />
+                    </marker>
+                  </defs>
+
+                  {courses.map(target => {
+                    const targetPos = nodePositions[target.id];
+                    if (!targetPos) return null;
+
+                    return target.prerequisites.map(sourceId => {
+                      const source = courses.find(c => c.id === sourceId);
+                      const sourcePos = nodePositions[sourceId];
+                      if (!source || !sourcePos) return null;
+
+                      const startX = sourcePos.x + NODE_WIDTH;
+                      const startY = sourcePos.y + NODE_HEIGHT / 2;
+                      const endX = targetPos.x - 4;
+                      const endY = targetPos.y + NODE_HEIGHT / 2;
+                      const midX = (startX + endX) / 2;
+
+                      const isUnlockedEdge = source.status === 'Selesai';
+                      const isTrackEdge =
+                        activeTrackObj &&
+                        (activeTrackObj.mandatory.includes(source.id) || activeTrackObj.elective.includes(source.id)) &&
+                        (activeTrackObj.mandatory.includes(target.id) || activeTrackObj.elective.includes(target.id));
+
+                      const focusId = hoveredCourseId || selectedCourse?.id;
+                      const isHighlightedEdge = focusId === target.id || focusId === source.id;
+
+                      let stroke = isUnlockedEdge ? '#2B1FB8' : '#C4BFD4';
+                      let marker = isUnlockedEdge ? 'url(#arrow-completed)' : 'url(#arrow-locked)';
+                      if (isHighlightedEdge) {
+                        stroke = isTrackEdge ? '#F28B8B' : '#8A63FA';
+                        marker = isTrackEdge ? 'url(#arrow-coral)' : 'url(#arrow-available)';
+                      } else if (isTrackEdge) {
+                        stroke = '#F28B8B';
+                        marker = 'url(#arrow-coral)';
+                      }
+
+                      return (
+                        <path
+                          key={`${source.id}-${target.id}`}
+                          d={`M ${startX} ${startY} C ${midX} ${startY}, ${midX} ${endY}, ${endX} ${endY}`}
+                          fill="none"
+                          stroke={stroke}
+                          strokeWidth={isHighlightedEdge || isTrackEdge ? 3.2 : 2.2}
+                          strokeDasharray={isUnlockedEdge ? 'none' : '6 5'}
+                          markerEnd={marker}
+                          opacity={activeTrackObj && !isTrackEdge && !isHighlightedEdge ? 0.28 : 0.94}
+                          className={!isUnlockedEdge ? 'animate-dash' : ''}
+                        />
+                      );
+                    });
+                  })}
+                </svg>
+
+                {/* Node Kartu Mata Kuliah Interaktif */}
+                {courses.map(course => {
+                  const pos = nodePositions[course.id];
+                  if (!pos) return null;
+
+                  const isSelected = selectedCourse?.id === course.id;
+                  const trackRole = getTrackRole(course.id);
+                  const filterMatch = matchesFilters(course);
+                  const isDimmed = (trackRole === 'Dimmed') || !filterMatch;
+
+                  let cardClasses = "";
+                  let titleClasses = "";
+                  let codeClasses = "";
+
+                  if (course.status === 'Selesai') {
+                    cardClasses = "bg-[#2B1FB8] text-white border-2 border-[#2B1FB8]";
+                    titleClasses = "text-white";
+                    codeClasses = "bg-white/20 text-white";
+                  } else if (course.status === 'Sedang Diambil') {
+                    cardClasses = "bg-gradient-to-br from-[#6C6FE0] to-[#8A63FA] text-white border-2 border-[#8A63FA]";
+                    titleClasses = "text-white";
+                    codeClasses = "bg-white/20 text-white";
+                  } else if (course.status === 'Tersedia') {
+                    cardClasses = "bg-white text-[#1E1B3A] border-2 border-[#8A63FA]";
+                    titleClasses = "text-[#1E1B3A]";
+                    codeClasses = "bg-[#EFEAFE] text-[#8A63FA]";
+                  } else {
+                    cardClasses = "bg-[#F3F4F6] text-gray-600 border-2 border-dashed border-gray-400";
+                    titleClasses = "text-gray-700";
+                    codeClasses = "bg-gray-200 text-gray-600";
+                  }
+
+                  const trackRing =
+                    trackRole === 'Wajib' || trackRole === 'Pilihan'
+                      ? 'shadow-coral-glow ring-2 ring-[#F28B8B]'
+                      : '';
+
+                  const selectedRing = isSelected
+                    ? 'ring-4 ring-[#F28B8B]/60 scale-[1.03] z-20'
+                    : 'hover:scale-[1.015] z-10';
+
+                  return (
+                    <div
+                      key={course.id}
+                      onMouseEnter={() => setHoveredCourseId(course.id)}
+                      onMouseLeave={() => setHoveredCourseId(null)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedCourseId(course.id);
+                      }}
+                      style={{
+                        left: `${pos.x}px`,
+                        top: `${pos.y}px`,
+                        width: `${NODE_WIDTH}px`,
+                        minHeight: `${NODE_HEIGHT}px`
+                      }}
+                      className={`skill-node-card absolute rounded-[16px] p-3 transition-all duration-200 cursor-pointer flex flex-col justify-between ${cardClasses} ${trackRing} ${selectedRing} ${
+                        isDimmed ? 'opacity-45' : 'opacity-100'
+                      }`}
+                    >
+                      {/* Baris Atas: Kode Matkul & Tag Wajib/Pilihan */}
+                      <div className="flex items-center justify-between gap-1">
+                        <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md tracking-wider ${codeClasses}`}>
+                          {course.code} • {course.credits} SKS
+                        </span>
+
+                        {trackRole === 'Wajib' && (
+                          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F28B8B] text-white shadow-xs">
+                            Wajib
+                          </span>
+                        )}
+                        {trackRole === 'Pilihan' && (
+                          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white text-[#D95D5D] border border-[#F28B8B]">
+                            Pilihan
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Nama Mata Kuliah */}
+                      <div className={`text-[13px] font-bold leading-snug my-1.5 font-display ${titleClasses}`}>
+                        {course.title}
+                      </div>
+
+                      {/* Baris Bawah: Lencana Status (Ikon + Label) */}
+                      <div className="flex items-center justify-between gap-1 pt-1">
+                        <StatusBadge status={course.status} size="xs" />
+                        {course.prerequisites.length > 0 && (
+                          <span className={`text-[10px] font-semibold ${
+                            course.status === 'Selesai' || course.status === 'Sedang Diambil'
+                              ? 'text-white/85'
+                              : 'text-gray-400'
+                          }`}>
+                            Syarat: {course.prerequisites.join('+')}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Alasan Terkunci Terlihat Langsung di Node Terkunci */}
+                      {course.status === 'Terkunci' && showLockReasonsOnNodes && course.lockReason && (
+                        <div className="mt-2 pt-1.5 border-t border-gray-300/80 text-[10px] leading-tight text-gray-600 flex items-start gap-1">
+                          <Icon name="lock" size={11} className="text-gray-500 flex-shrink-0 mt-0.5" />
+                          <span>{course.lockReason}</span>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Petunjuk Interaksi Kanvas */}
+              <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-xs border border-[#E6DDF5] px-3 py-1 rounded-full text-[11px] font-medium text-gray-500 pointer-events-none">
+                Klik node untuk melihat rincian • Seret area kosong untuk menggeser peta
+              </div>
+            </div>
+
+            {/* Panel Detail Mata Kuliah (4 kolom di kanan) */}
+            <div className="xl:col-span-4 bg-white rounded-[20px] border border-[#E6DDF5] shadow-soft-card p-5 flex flex-col justify-between">
+              {selectedCourse && (
+                <div>
+                  {/* Kode, Semester & Status */}
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="px-3 py-1 rounded-full bg-[#EFEAFE] text-[#2B1FB8] text-xs font-extrabold tracking-wide">
+                      {selectedCourse.code} • Semester {selectedCourse.semester}
+                    </span>
+                    <StatusBadge status={selectedCourse.status} />
+                  </div>
+
+                  <h3 className="text-lg font-extrabold text-[#1E1B3A] leading-snug">
+                    {selectedCourse.title}
+                  </h3>
+
+                  {/* Status pada Jalur Peminatan Aktif */}
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    {selectedTrack !== 'Semua' ? (
+                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                        getTrackRole(selectedCourse.id) === 'Wajib'
+                          ? 'bg-[#F28B8B] text-white'
+                          : getTrackRole(selectedCourse.id) === 'Pilihan'
+                          ? 'bg-[#FAD0D0]/60 text-[#B83B3B] border border-[#F28B8B]'
+                          : 'bg-gray-100 text-gray-500'
+                      }`}>
+                        <Icon name="compass" size={12} />
+                        {selectedTrack}: {getTrackRole(selectedCourse.id) === 'Dimmed' ? 'Di Luar Jalur Ini' : `Mata Kuliah ${getTrackRole(selectedCourse.id)}`}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-gray-400 font-medium">
+                        Tips: Pilih jalur peminatan di atas untuk melihat status Wajib / Pilihan.
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-xs text-gray-600 leading-relaxed mt-3 bg-[#FDF5F3] p-3.5 rounded-[12px] border border-[#EFE7F6]">
+                    {selectedCourse.description}
+                  </p>
+
+                  {/* Kotak Peringatan jika Mata Kuliah Terkunci */}
+                  {selectedCourse.status === 'Terkunci' && (
+                    <div className="mt-3.5 p-3 rounded-[12px] bg-[#FAD0D0]/45 border border-[#F28B8B] flex items-start gap-2.5">
+                      <Icon name="lock" size={16} className="text-[#C94A4A] flex-shrink-0 mt-0.5" />
+                      <div>
+                        <div className="text-xs font-bold text-[#9E2A2B]">Mata Kuliah Terkunci</div>
+                        <div className="text-[11px] text-[#7A2021] mt-0.5">{selectedCourse.lockReason}</div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Daftar Prasyarat (Klik untuk lompat ke mata kuliah prasyarat) */}
+                  <div className="mt-4">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+                      Prasyarat Mata Kuliah
+                    </div>
+                    {selectedCourse.prerequisites.length === 0 ? (
+                      <span className="text-xs text-gray-500 italic">Tidak ada — Terbuka sejak Semester {selectedCourse.semester}</span>
+                    ) : (
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedCourse.prerequisites.map(pid => {
+                          const pCourse = courses.find(c => c.id === pid);
+                          const isMet = pCourse?.status === 'Selesai';
+                          return (
+                            <button
+                              key={pid}
+                              onClick={() => setSelectedCourseId(pid)}
+                              title="Klik untuk melihat mata kuliah prasyarat ini"
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+                                isMet
+                                  ? 'bg-[#D6F2EF] text-[#11645B] border-[#9CDCD5]'
+                                  : 'bg-[#FAD0D0]/50 text-[#9E2A2B] border-[#F28B8B]'
+                              }`}
+                            >
+                              <Icon name={isMet ? 'check' : 'lock'} size={12} />
+                              {pCourse ? `${pCourse.code}: ${pCourse.title}` : pid}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Mata Kuliah Lanjutan yang Terbuka Setelahnya */}
+                  <div className="mt-4">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+                      Membuka Mata Kuliah Lanjutan
+                    </div>
+                    {nextCourses.length === 0 ? (
+                      <span className="text-xs text-gray-500 italic">Mata kuliah tingkat akhir pada peta ini</span>
+                    ) : (
+                      <div className="flex flex-wrap gap-1.5">
+                        {nextCourses.map(nc => (
+                          <button
+                            key={nc.id}
+                            onClick={() => setSelectedCourseId(nc.id)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#EFEAFE] text-[#2B1FB8] hover:bg-[#8A63FA] hover:text-white transition cursor-pointer"
+                          >
+                            <span>{nc.code}: {nc.title}</span>
+                            <Icon name="arrow-right" size={12} />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Kompetensi Terkait */}
+                  <div className="mt-4">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+                      Kompetensi Terkait
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {selectedCourse.competencies.map(comp => (
+                        <span
+                          key={comp}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#FDF5F3] text-[#1E1B3A] border border-[#E6DDF5]"
+                        >
+                          <Icon name="award" size={13} className="text-[#A12BD0]" />
+                          {comp}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Tombol Simulasi Interaktif (Khusus Mahasiswa) */}
+              {!readOnly && selectedCourse && (
+                <div className="mt-5 pt-4 border-t border-[#EFE7F6]">
+                  <div className="text-[11px] font-semibold text-gray-400 mb-2">
+                    Simulasi Progres Belajar (Mode Demo)
+                  </div>
+                  {selectedCourse.status === 'Terkunci' ? (
+                    <button
+                      disabled
+                      className="w-full py-2.5 px-4 rounded-full bg-gray-100 text-gray-400 text-xs font-bold flex items-center justify-center gap-2 cursor-not-allowed"
+                    >
+                      <Icon name="lock" size={14} /> Selesaikan Prasyarat Terlebih Dahulu
+                    </button>
+                  ) : (
+                    <div className="flex gap-2">
+                      {selectedCourse.status !== 'Selesai' && (
+                        <button
+                          onClick={() => onToggleCourseStatus(selectedCourse.id, 'Selesai')}
+                          className="flex-1 py-2.5 px-3 rounded-full bg-[#2B1FB8] hover:bg-[#8A63FA] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-sm"
+                        >
+                          <Icon name="check-circle" size={14} /> Simulasikan Selesai
+                        </button>
+                      )}
+                      {selectedCourse.status === 'Selesai' && (
+                        <button
+                          onClick={() => onToggleCourseStatus(selectedCourse.id, 'Tersedia')}
+                          className="flex-1 py-2.5 px-3 rounded-full bg-[#EFEAFE] hover:bg-[#FAD0D0] text-[#2B1FB8] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                        >
+                          <Icon name="refresh" size={14} /> Kembalikan ke Tersedia
+                        </button>
+                      )}
+                      {selectedCourse.status === 'Tersedia' && (
+                        <button
+                          onClick={() => onToggleCourseStatus(selectedCourse.id, 'Sedang Diambil')}
+                          className="py-2.5 px-3.5 rounded-full bg-[#8A63FA] hover:bg-[#6C6FE0] text-white text-xs font-bold transition cursor-pointer"
+                        >
+                          Ambil
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // APLIKASI UTAMA (ACADEMIC LEARNING ROADMAP - BAHASA INDONESIA)
+    // =========================================================================
+    function App() {
+      // Peran aktif: 'Mahasiswa' | 'Dosen' | 'Admin' | null (null = Layar Masuk Demo)
+      const [currentRole, setCurrentRole] = useState('Mahasiswa');
+      const [activeTab, setActiveTab] = useState('Dasbor');
+      const [courses, setCourses] = useState(() => recomputeCourseStates(INITIAL_COURSES));
+      const [tracks, setTracks] = useState(INITIAL_TRACKS);
+      const [competencies, setCompetencies] = useState(COMPETENCY_DEFINITIONS);
+      const [selectedTrack, setSelectedTrack] = useState('Data & Analitik');
+      const [selectedCourseId, setSelectedCourseId] = useState('IS302');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [showLockReasonsOnNodes, setShowLockReasonsOnNodes] = useState(true);
+      const [toastMessage, setToastMessage] = useState(null);
+
+      // Modal Admin
+      const [editingCourse, setEditingCourse] = useState(null);
+      const [isAddCourseModalOpen, setIsAddCourseModalOpen] = useState(false);
+
+      // Komentar validasi Dosen
+      const [reviewComment, setReviewComment] = useState('');
+
+      const triggerToast = (msg) => {
+        setToastMessage(msg);
+        setTimeout(() => setToastMessage(null), 4000);
+      };
+
+      const handleSwitchRole = (role) => {
+        setCurrentRole(role);
+        setActiveTab('Dasbor');
+      };
+
+      // Simulasi ubah status mata kuliah oleh Mahasiswa
+      const handleToggleCourseStatus = (courseId, newStatus) => {
+        setCourses(prev => {
+          const updated = prev.map(c => (c.id === courseId ? { ...c, status: newStatus } : c));
+          return recomputeCourseStates(updated);
+        });
+        triggerToast(`Status ${courseId} diperbarui menjadi "${newStatus}" — prasyarat mata kuliah lanjutan otomatis diperbarui.`);
+      };
+
+      // Reset ke data sampel awal
+      const handleResetDemo = () => {
+        setCourses(recomputeCourseStates(INITIAL_COURSES));
+        setTracks(INITIAL_TRACKS);
+        setCompetencies(COMPETENCY_DEFINITIONS);
+        setSelectedTrack('Data & Analitik');
+        setSelectedCourseId('IS302');
+        triggerToast('Data kurikulum demo berhasil dikembalikan ke kondisi awal Semester 2.');
+      };
+
+      // Kalkulasi metrik Mahasiswa
+      const completedCount = courses.filter(c => c.status === 'Selesai').length;
+      const inProgressCourses = courses.filter(c => c.status === 'Sedang Diambil');
+      const availableCourses = courses.filter(c => c.status === 'Tersedia');
+
+      const unlockedCompetencies = useMemo(() => {
+        return competencies.map(comp => {
+          const isUnlocked = comp.requiredCourses.every(reqId => {
+            const c = courses.find(item => item.id === reqId);
+            return c?.status === 'Selesai';
+          });
+          return { ...comp, isUnlocked };
+        });
+      }, [courses, competencies]);
+
+      const unlockedCompCount = unlockedCompetencies.filter(c => c.isUnlocked).length;
+
+      const trackReadiness = useMemo(() => {
+        const t = tracks[selectedTrack] || tracks['Data & Analitik'];
+        const relevantIds = [...t.mandatory, ...t.elective];
+        const done = relevantIds.filter(id => courses.find(c => c.id === id)?.status === 'Selesai').length;
+        return {
+          name: t.name,
+          done,
+          total: relevantIds.length,
+          pct: relevantIds.length > 0 ? Math.round((done / relevantIds.length) * 100) : 0
+        };
+      }, [courses, tracks, selectedTrack]);
+
+      // Aksi Validasi Dosen
+      const handleValidateCourse = (courseId, status, commentText) => {
+        setCourses(prev =>
+          prev.map(c =>
+            c.id === courseId
+              ? {
+                  ...c,
+                  validationStatus: status,
+                  validatorComment: commentText.trim() ? commentText.trim() : c.validatorComment
+                }
+              : c
+          )
+        );
+        setReviewComment('');
+        triggerToast(`Status validasi ${courseId} disimpan sebagai "${status}".`);
+      };
+
+      const handleValidateCompetency = (compId, status) => {
+        setCompetencies(prev =>
+          prev.map(cp => (cp.id === compId ? { ...cp, validationStatus: status } : cp))
+        );
+        triggerToast(`Pemetaan kompetensi "${compId}" ditandai "${status}".`);
+      };
+
+      // Aksi Simpan Mata Kuliah Admin
+      const handleSaveCourse = (courseData) => {
+        setCourses(prev => {
+          const exists = prev.some(c => c.id === courseData.id);
+          const nextList = exists
+            ? prev.map(c => (c.id === courseData.id ? courseData : c))
+            : [
+                ...prev,
+                {
+                  ...courseData,
+                  status: 'Tersedia',
+                  validationStatus: 'Menunggu Validasi',
+                  validatorComment: 'Ditambahkan oleh Admin Program Studi.'
+                }
+              ];
+          return recomputeCourseStates(nextList);
+        });
+        setEditingCourse(null);
+        setIsAddCourseModalOpen(false);
+        triggerToast(`Mata kuliah ${courseData.code} — ${courseData.title} berhasil disimpan.`);
+      };
+
+      const handleTogglePrereq = (courseId, prereqId) => {
+        if (courseId === prereqId) return;
+        setCourses(prev => {
+          const updated = prev.map(c => {
+            if (c.id !== courseId) return c;
+            const has = c.prerequisites.includes(prereqId);
+            const nextPrereqs = has
+              ? c.prerequisites.filter(p => p !== prereqId)
+              : [...c.prerequisites, prereqId];
+            return { ...c, prerequisites: nextPrereqs };
+          });
+          return recomputeCourseStates(updated);
+        });
+        triggerToast(`Hubungan prasyarat antara ${prereqId} dan ${courseId} diperbarui.`);
+      };
+
+      const handleToggleTrackAssignment = (trackName, courseId, roleType) => {
+        setTracks(prev => {
+          const current = prev[trackName];
+          let nextMandatory = current.mandatory.filter(id => id !== courseId);
+          let nextElective = current.elective.filter(id => id !== courseId);
+          if (roleType === 'Wajib') nextMandatory.push(courseId);
+          if (roleType === 'Pilihan') nextElective.push(courseId);
+          return {
+            ...prev,
+            [trackName]: {
+              ...current,
+              mandatory: nextMandatory,
+              elective: nextElective
+            }
+          };
+        });
+        triggerToast(`Penugasan ${courseId} pada jalur ${trackName} diubah menjadi "${roleType}".`);
+      };
+
+      // =======================================================================
+      // LAYAR MASUK DEMO (Ditampilkan saat pengguna klik "Keluar")
+      // =======================================================================
+      if (!currentRole) {
+        return (
+          <div className="w-full max-w-[1440px] mx-auto rounded-[28px] border-2 border-[#8B6CFA] bg-[#FDF5F3] shadow-frame overflow-hidden flex flex-col justify-between p-8 md:p-12">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-2xl bg-[#8A63FA] text-white flex items-center justify-center shadow-md">
+                  <Icon name="graduation" size={23} />
+                </div>
+                <div>
+                  <span className="font-display font-extrabold text-xl text-[#1E1B3A] tracking-tight">Roadmap Akademik</span>
+                  <span className="block text-[11px] font-bold text-[#8A63FA] uppercase tracking-wider">
+                    Tim CAH SIP • STACK 2026
+                  </span>
+                </div>
+              </div>
+              <span className="px-3.5 py-1.5 rounded-full bg-[#FAD0D0]/80 text-[#9E2A2B] text-xs font-bold">
+                Kurikulum Sampel – Data Demo
+              </span>
+            </div>
+
+            <div className="max-w-4xl mx-auto my-8 text-center">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EFEAFE] text-[#2B1FB8] text-xs font-bold mb-4">
+                <Icon name="sparkles" size={14} /> Masuk Demo • Simulasi Eksplorasi Kurikulum
+              </span>
+              <h1 className="text-3xl md:text-4xl font-extrabold text-[#1E1B3A] leading-tight">
+                Academic Learning Roadmap
+              </h1>
+              <p className="text-base text-[#6E6A85] mt-2 max-w-2xl mx-auto">
+                Pemetaan Perjalanan Belajar Mahasiswa melalui Pohon Keahlian interaktif yang menghubungkan mata kuliah, prasyarat, kompetensi, dan jalur peminatan.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-9 text-left">
+                {/* Peran Mahasiswa */}
+                <button
+                  onClick={() => handleSwitchRole('Mahasiswa')}
+                  className="group bg-white rounded-[20px] p-6 border-2 border-transparent hover:border-[#8A63FA] shadow-soft-card transition-all cursor-pointer flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6C6FE0] to-[#8A63FA] text-white flex items-center justify-center mb-4">
+                      <Icon name="user" size={22} />
+                    </div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#A12BD0]">Peran Utama</span>
+                    <h2 className="text-lg font-extrabold text-[#1E1B3A] mt-0.5">Mahasiswa</h2>
+                    <p className="text-xs font-semibold text-[#2B1FB8] mt-1">Alex Morgan • Sistem Informasi (Semester 2)</p>
+                    <p className="text-xs text-gray-500 mt-2.5 leading-relaxed">
+                      Jelajahi Pohon Keahlian interaktif, periksa alasan mata kuliah terkunci, simulasikan jalur peminatan, dan pantau tonggak kompetensi.
+                    </p>
+                  </div>
+                  <div className="mt-6 inline-flex items-center justify-between w-full px-4 py-2.5 rounded-full bg-[#8A63FA] group-hover:bg-[#2B1FB8] text-white text-xs font-bold transition">
+                    <span>Masuk sebagai Mahasiswa</span>
+                    <Icon name="arrow-right" size={15} />
+                  </div>
+                </button>
+
+                {/* Peran Dosen / Validator Kurikulum */}
+                <button
+                  onClick={() => handleSwitchRole('Dosen')}
+                  className="group bg-white rounded-[20px] p-6 border-2 border-transparent hover:border-[#8A63FA] shadow-soft-card transition-all cursor-pointer flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-12 h-12 rounded-2xl bg-[#2B1FB8] text-white flex items-center justify-center mb-4">
+                      <Icon name="shield-check" size={22} />
+                    </div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#6C6FE0]">Peran Pendukung</span>
+                    <h2 className="text-lg font-extrabold text-[#1E1B3A] mt-0.5">Dosen / Validator Kurikulum</h2>
+                    <p className="text-xs font-semibold text-[#2B1FB8] mt-1">Dr. Rina Kusuma, M.Kom. • Komite Kurikulum</p>
+                    <p className="text-xs text-gray-500 mt-2.5 leading-relaxed">
+                      Tinjau peta prasyarat mata kuliah, periksa pemetaan kompetensi, dan berikan status Tervalidasi atau Perlu Revisi beserta catatan.
+                    </p>
+                  </div>
+                  <div className="mt-6 inline-flex items-center justify-between w-full px-4 py-2.5 rounded-full bg-[#EFEAFE] group-hover:bg-[#8A63FA] text-[#2B1FB8] group-hover:text-white text-xs font-bold transition">
+                    <span>Masuk sebagai Dosen</span>
+                    <Icon name="arrow-right" size={15} />
+                  </div>
+                </button>
+
+                {/* Peran Admin Program Studi */}
+                <button
+                  onClick={() => handleSwitchRole('Admin')}
+                  className="group bg-white rounded-[20px] p-6 border-2 border-transparent hover:border-[#8A63FA] shadow-soft-card transition-all cursor-pointer flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-12 h-12 rounded-2xl bg-[#F28B8B] text-white flex items-center justify-center mb-4">
+                      <Icon name="layers" size={22} />
+                    </div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#C94A4A]">Peran Pendukung</span>
+                    <h2 className="text-lg font-extrabold text-[#1E1B3A] mt-0.5">Admin Program Studi</h2>
+                    <p className="text-xs font-semibold text-[#2B1FB8] mt-1">Budi Santoso, S.Kom. • Koordinator Prodi SI</p>
+                    <p className="text-xs text-gray-500 mt-2.5 leading-relaxed">
+                      Kelola katalog mata kuliah, atur rantai prasyarat, tetapkan mata kuliah Wajib/Pilihan per jalur, dan publikasikan pembaruan demo.
+                    </p>
+                  </div>
+                  <div className="mt-6 inline-flex items-center justify-between w-full px-4 py-2.5 rounded-full bg-[#EFEAFE] group-hover:bg-[#8A63FA] text-[#2B1FB8] group-hover:text-white text-xs font-bold transition">
+                    <span>Masuk sebagai Admin Prodi</span>
+                    <Icon name="arrow-right" size={15} />
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div className="text-center text-xs text-gray-500">
+              Kurikulum Sampel – Data Demo • Simulasi eksplorasi kurikulum (bukan sistem KRS resmi, tanpa pembayaran, AI, obrolan, atau papan peringkat).
+            </div>
+          </div>
+        );
+      }
+
+      // =======================================================================
+      // MENU NAVIGASI SIDEBAR PER PERAN
+      // =======================================================================
+      const navConfig = {
+        Mahasiswa: [
+          { id: 'Dasbor', label: 'Dasbor', icon: 'dashboard' },
+          { id: 'Pohon Keahlian', label: 'Pohon Keahlian', icon: 'git-branch' },
+          { id: 'Jalur Peminatan', label: 'Jalur Peminatan', icon: 'compass' },
+          { id: 'Progres & Kompetensi', label: 'Progres & Kompetensi', icon: 'award' },
+          { id: 'Pengaturan', label: 'Pengaturan', icon: 'settings' },
+        ],
+        Dosen: [
+          { id: 'Dasbor', label: 'Dasbor', icon: 'dashboard' },
+          { id: 'Tinjauan Kurikulum', label: 'Tinjauan Kurikulum', icon: 'git-branch' },
+          { id: 'Pemetaan Kompetensi', label: 'Pemetaan Kompetensi', icon: 'shield-check' },
+          { id: 'Pengaturan', label: 'Pengaturan', icon: 'settings' },
+        ],
+        Admin: [
+          { id: 'Dasbor', label: 'Dasbor', icon: 'dashboard' },
+          { id: 'Mata Kuliah', label: 'Mata Kuliah', icon: 'book' },
+          { id: 'Prasyarat', label: 'Prasyarat', icon: 'git-branch' },
+          { id: 'Jalur & Kompetensi', label: 'Jalur & Kompetensi', icon: 'layers' },
+          { id: 'Pengaturan', label: 'Pengaturan', icon: 'settings' },
+        ]
+      };
+
+      const roleProfile = {
+        Mahasiswa: { name: 'Alex Morgan', subtitle: 'Sistem Informasi • Sem 2', initials: 'AM' },
+        Dosen: { name: 'Dr. Rina Kusuma, M.Kom.', subtitle: 'Validator Kurikulum • Prodi SI', initials: 'RK' },
+        Admin: { name: 'Budi Santoso, S.Kom.', subtitle: 'Admin Program Studi • Prodi SI', initials: 'BS' },
+      }[currentRole];
+
+      const currentNavItems = navConfig[currentRole] || [];
+
+      return (
+        <div className="w-full max-w-[1460px] mx-auto rounded-[28px] border-2 border-[#8B6CFA] bg-[#FDF5F3] shadow-frame overflow-hidden flex flex-col lg:flex-row min-h-[820px]">
+          
+          {/* =================================================================
+              SIDEBAR KIRI UNGU CERAH (#8A63FA)
+          ================================================================= */}
+          <aside className="w-full lg:w-[258px] flex-shrink-0 bg-[#8A63FA] text-white p-5 flex flex-col justify-between">
+            <div>
+              {/* Logo & Nama Platform */}
+              <div className="flex items-center gap-3 px-2 pt-1 pb-7">
+                <div className="w-10 h-10 rounded-2xl bg-white text-[#8A63FA] flex items-center justify-center shadow-sm">
+                  <Icon name="graduation" size={22} strokeWidth={2.3} />
+                </div>
+                <div>
+                  <div className="font-display font-extrabold text-base leading-tight tracking-tight">
+                    Roadmap Akademik
+                  </div>
+                  <div className="text-[10px] font-semibold text-white/80 tracking-wider uppercase mt-0.5">
+                    CAH SIP • STACK 2026
+                  </div>
+                </div>
+              </div>
+
+              {/* Daftar Menu Navigasi */}
+              <nav className="space-y-1.5">
+                {currentNavItems.map(item => {
+                  const isActive = activeTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => setActiveTab(item.id)}
+                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-sm transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-white text-[#2B1FB8] font-bold shadow-sm'
+                          : 'text-white/90 font-medium hover:bg-white/15'
+                      }`}
+                    >
+                      <Icon
+                        name={item.icon}
+                        size={18}
+                        className={isActive ? 'text-[#8A63FA]' : 'text-white'}
+                        strokeWidth={isActive ? 2.4 : 2}
+                      />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Kartu Promo Putih di Bawah Sidebar + Tombol Keluar */}
+            <div className="mt-8 space-y-4">
+              <div className="bg-white rounded-[18px] p-4 text-[#1E1B3A] shadow-md text-center">
+                <div className="w-24 h-16 mx-auto mb-2 flex items-center justify-center">
+                  <svg viewBox="0 0 110 72" className="w-full h-full">
+                    <rect x="12" y="14" width="86" height="46" rx="12" fill="#EFEAFE" />
+                    <circle cx="34" cy="37" r="9" fill="#2B1FB8" />
+                    <path d="M30 37 L33 40 L39 34" stroke="#FFF" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+                    <path d="M43 37 L63 27" stroke="#8A63FA" strokeWidth="2.5" strokeLinecap="round" />
+                    <path d="M43 37 L63 47" stroke="#F28B8B" strokeWidth="2.5" strokeDasharray="3 3" strokeLinecap="round" />
+                    <circle cx="72" cy="25" r="8" fill="#8A63FA" />
+                    <circle cx="72" cy="49" r="8" fill="#F28B8B" />
+                  </svg>
+                </div>
+                <div className="text-xs font-extrabold font-display text-[#1E1B3A]">
+                  {currentRole === 'Mahasiswa' ? 'Jelajahi Jalur Peminatan Anda' : 'Tinjau Peta Kurikulum'}
+                </div>
+                <p className="text-[11px] text-gray-500 mt-1 leading-snug">
+                  {currentRole === 'Mahasiswa'
+                    ? 'Lihat keterkaitan prasyarat & simulasi mata kuliah.'
+                    : 'Periksa struktur prasyarat dan tonggak kompetensi.'}
+                </p>
+                <button
+                  onClick={() =>
+                    setActiveTab(
+                      currentRole === 'Mahasiswa'
+                        ? 'Pohon Keahlian'
+                        : currentRole === 'Dosen'
+                        ? 'Tinjauan Kurikulum'
+                        : 'Prasyarat'
+                    )
+                  }
+                  className="mt-3 w-full py-2 px-3 rounded-full bg-[#8A63FA] hover:bg-[#2B1FB8] text-white text-xs font-bold transition cursor-pointer shadow-xs"
+                >
+                  {currentRole === 'Mahasiswa' ? 'Buka Pohon Keahlian' : 'Buka Peta Kurikulum'}
+                </button>
+              </div>
+
+              <button
+                onClick={() => setCurrentRole(null)}
+                className="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-semibold text-white/95 hover:bg-white/15 transition cursor-pointer"
+              >
+                <Icon name="log-out" size={18} />
+                <span>Keluar</span>
+              </button>
+            </div>
+          </aside>
+
+          {/* =================================================================
+              AREA KONTEN UTAMA (#FDF5F3)
+          ================================================================= */}
+          <main className="flex-1 flex flex-col p-5 md:p-7 overflow-y-auto">
+            {/* Banner Status Data Demo */}
+            <div className="mb-4 px-3.5 py-2 rounded-[12px] bg-white/80 border border-[#EFE7F6] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6E6A85]">
+              <span className="font-semibold flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#F28B8B]"></span>
+                Kurikulum Sampel – Data Demo • Simulasi eksplorasi kurikulum (bukan sistem KRS resmi).
+              </span>
+              <button
+                onClick={() => setCurrentRole(null)}
+                className="font-bold text-[#8A63FA] hover:underline cursor-pointer"
+              >
+                Masuk Demo / Ganti Akun
+              </button>
+            </div>
+
+            {/* Header Halaman */}
+            <header className="flex flex-wrap items-center justify-between gap-4 pb-6">
+              <div>
+                <h1 className="text-2xl font-extrabold text-[#1E1B3A] tracking-tight">
+                  {activeTab}
+                </h1>
+                <p className="text-xs text-[#6E6A85] mt-1 font-medium">
+                  Kamis, 26 November 2026 • Kurikulum Sampel – Data Demo
+                </p>
+              </div>
+
+              {/* Kontrol Kanan: Pencarian Pill, Pengalih Peran Cepat, Notifikasi, Profil */}
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Kolom Pencarian */}
+                <div className="relative">
+                  <Icon name="search" size={15} className="text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Cari mata kuliah, kode, kompetensi..."
+                    className="pl-9 pr-4 py-2 rounded-full bg-white text-xs font-medium text-[#1E1B3A] placeholder-gray-400 shadow-soft-card border border-[#EFE7F6] focus:outline-none focus:border-[#8A63FA] w-52 md:w-64"
+                  />
+                </div>
+
+                {/* Pengalih Peran Cepat (Mahasiswa / Dosen / Admin Prodi) */}
+                <div className="flex items-center bg-white rounded-full p-1 shadow-soft-card border border-[#EFE7F6]">
+                  {[
+                    { id: 'Mahasiswa', label: 'Mahasiswa' },
+                    { id: 'Dosen', label: 'Dosen' },
+                    { id: 'Admin', label: 'Admin Prodi' }
+                  ].map(role => (
+                    <button
+                      key={role.id}
+                      onClick={() => handleSwitchRole(role.id)}
+                      className={`px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${
+                        currentRole === role.id
+                          ? 'bg-[#8A63FA] text-white'
+                          : 'text-gray-500 hover:text-[#1E1B3A]'
+                      }`}
+                    >
+                      {role.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Lonceng Notifikasi */}
+                <button
+                  onClick={() => triggerToast('Info Demo: 3 mata kuliah (IS202, IS203, IS301) berstatus Tersedia untuk eksplorasi rencana studi.')}
+                  className="relative w-9 h-9 rounded-full bg-white shadow-soft-card border border-[#EFE7F6] flex items-center justify-center text-[#1E1B3A] hover:text-[#8A63FA] transition cursor-pointer"
+                  title="Notifikasi"
+                >
+                  <Icon name="bell" size={16} />
+                  <span className="w-2 h-2 rounded-full bg-[#F28B8B] absolute top-2 right-2"></span>
+                </button>
+
+                {/* Avatar Melingkar */}
+                <div className="flex items-center gap-2.5 bg-white pl-1.5 pr-3.5 py-1 rounded-full shadow-soft-card border border-[#EFE7F6]">
+                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#6C6FE0] to-[#8A63FA] text-white text-xs font-extrabold flex items-center justify-center">
+                    {roleProfile.initials}
+                  </div>
+                  <div className="hidden sm:block leading-tight">
+                    <div className="text-xs font-bold text-[#1E1B3A]">{roleProfile.name}</div>
+                    <div className="text-[10px] text-gray-400 font-medium">{roleProfile.subtitle}</div>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            {/* Notifikasi Toast */}
+            {toastMessage && (
+              <div className="mb-4 px-4 py-2.5 rounded-[14px] bg-[#2B1FB8] text-white text-xs font-semibold flex items-center justify-between shadow-md">
+                <div className="flex items-center gap-2">
+                  <Icon name="check-circle" size={16} className="text-[#F28B8B]" />
+                  <span>{toastMessage}</span>
+                </div>
+                <button onClick={() => setToastMessage(null)} className="text-white/70 hover:text-white cursor-pointer">
+                  <Icon name="x" size={14} />
+                </button>
+              </div>
+            )}
+
+            {/* ===============================================================
+                PERAN 1: MAHASISWA
+            =============================================================== */}
+            {currentRole === 'Mahasiswa' && activeTab === 'Dasbor' && (
+              <div className="space-y-5">
+                {/* 4 Kartu KPI Mini di Baris Atas */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                  <div className="bg-white rounded-[14px] p-4 shadow-soft-card border border-[#EFE7F6] flex items-center justify-between">
+                    <div>
+                      <div className="text-xs font-semibold text-gray-400">Mata Kuliah Selesai</div>
+                      <div className="text-2xl font-extrabold text-[#1E1B3A] mt-1 font-display">
+                        {completedCount} / {courses.length}
+                      </div>
+                      <div className="text-[11px] font-bold text-[#A12BD0] mt-1">
+                        {Math.round((completedCount / courses.length) * 100)}% Kurikulum Terpenuhi
+                      </div>
+                    </div>
+                    <MiniSparkline color="#8A63FA" />
+                  </div>
+
+                  <div className="bg-white rounded-[14px] p-4 shadow-soft-card border border-[#EFE7F6] flex items-center justify-between">
+                    <div>
+                      <div className="text-xs font-semibold text-gray-400">Sedang Diambil</div>
+                      <div className="text-2xl font-extrabold text-[#1E1B3A] mt-1 font-display">
+                        {inProgressCourses.length} Matkul
+                      </div>
+                      <div className="text-[11px] font-bold text-[#A12BD0] mt-1">
+                        {inProgressCourses[0]?.code || 'Tidak ada'} • Semester 2
+                      </div>
+                    </div>
+                    <MiniBars />
+                  </div>
+
+                  <div className="bg-white rounded-[14px] p-4 shadow-soft-card border border-[#EFE7F6] flex items-center justify-between">
+                    <div>
+                      <div className="text-xs font-semibold text-gray-400">Kompetensi Terbuka</div>
+                      <div className="text-2xl font-extrabold text-[#1E1B3A] mt-1 font-display">
+                        {unlockedCompCount} / {competencies.length}
+                      </div>
+                      <div className="text-[11px] font-bold text-[#A12BD0] mt-1">
+                        Tonggak Keahlian Aktif
+                      </div>
+                    </div>
+                    <MiniDonut percent={Math.round((unlockedCompCount / competencies.length) * 100)} />
+                  </div>
+
+                  <div className="bg-white rounded-[14px] p-4 shadow-soft-card border border-[#EFE7F6] flex items-center justify-between">
+                    <div>
+                      <div className="text-xs font-semibold text-gray-400">Jalur Eksplorasi</div>
+                      <div className="text-sm font-extrabold text-[#1E1B3A] mt-1 font-display leading-tight">
+                        {trackReadiness.name}
+                      </div>
+                      <div className="text-[11px] font-bold text-[#A12BD0] mt-1">
+                        {trackReadiness.done} dari {trackReadiness.total} Matkul Jalur
+                      </div>
+                    </div>
+                    <MiniDonut percent={trackReadiness.pct} />
+                  </div>
+                </div>
+
+                {/* Baris Tengah: Kartu Hero Tumpuk + 2 Ubin Fitur Gradien Periwinkle-Violet */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                  {/* Kartu Hero Tumpuk */}
+                  <div className="lg:col-span-4 flex flex-col justify-center">
+                    <HeroStackedDonutCard
+                      completedCount={completedCount}
+                      totalCount={courses.length}
+                      label="Progres Kurikulum"
+                      subLabel={
+                        <>
+                          <strong className="text-white font-semibold">{completedCount} dari {courses.length}</strong> Mata Kuliah Selesai
+                        </>
+                      }
+                      buttonText="Lihat Progres"
+                      onNavigate={() => setActiveTab('Progres & Kompetensi')}
+                    />
+                  </div>
+
+                  {/* Ubin Fitur 1: Buka Pohon Keahlian */}
+                  <div
+                    onClick={() => setActiveTab('Pohon Keahlian')}
+                    className="lg:col-span-4 rounded-[18px] p-6 text-white shadow-soft-card flex flex-col justify-between cursor-pointer group transition-transform hover:-translate-y-0.5"
+                    style={{ background: 'linear-gradient(135deg, #6C6FE0 0%, #8A63FA 100%)' }}
+                  >
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+                        <Icon name="git-branch" size={14} /> Pohon Keahlian Interaktif
+                      </span>
+                      <div className="text-3xl font-extrabold font-display mt-4">
+                        {availableCourses.length} Tersedia
+                      </div>
+                      <p className="text-xs text-white/85 mt-1.5 leading-relaxed">
+                        Mata kuliah siap diambil. Telusuri alur prasyarat dari Semester 1 hingga Semester 4 dan simulasikan pembukaan mata kuliah lanjutan.
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between mt-5 pt-3 border-t border-white/15">
+                      <span className="text-xs font-bold">Buka Pohon Keahlian</span>
+                      <span className="w-10 h-10 rounded-full bg-[#F28B8B] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                        <Icon name="arrow-right" size={18} />
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Ubin Fitur 2: Eksplorasi Jalur Peminatan */}
+                  <div
+                    onClick={() => setActiveTab('Jalur Peminatan')}
+                    className="lg:col-span-4 rounded-[18px] p-6 text-white shadow-soft-card flex flex-col justify-between cursor-pointer group transition-transform hover:-translate-y-0.5"
+                    style={{ background: 'linear-gradient(135deg, #7B56F9 0%, #6C6FE0 100%)' }}
+                  >
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+                        <Icon name="compass" size={14} /> Eksplorasi Jalur Peminatan
+                      </span>
+                      <div className="text-2xl font-extrabold font-display mt-4 leading-snug">
+                        2 Jalur Karier
+                      </div>
+                      <p className="text-xs text-white/85 mt-1.5 leading-relaxed">
+                        Bandingkan mata kuliah <strong>Wajib</strong> dan <strong>Pilihan</strong> antara <em>Data & Analitik</em> dan <em>Pengembangan Perangkat Lunak</em>.
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between mt-5 pt-3 border-t border-white/15">
+                      <span className="text-xs font-bold">Eksplorasi Jalur Peminatan</span>
+                      <span className="w-10 h-10 rounded-full bg-[#F28B8B] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                        <Icon name="arrow-right" size={18} />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Baris Bawah: Grafik Batang Berkelompok + Grafik Garis Halus + Ringkasan Aktif */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                  <div className="lg:col-span-4 bg-white rounded-[18px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <h3 className="text-sm font-extrabold text-[#1E1B3A]">Distribusi Mata Kuliah per Semester</h3>
+                        <p className="text-[11px] text-gray-400">Perbandingan status S1–S4</p>
+                      </div>
+                    </div>
+                    <GroupedSemesterBarChart courses={courses} />
+                  </div>
+
+                  <div className="lg:col-span-4 bg-white rounded-[18px] p-5 shadow-soft-card border border-[#EFE7F6] flex flex-col justify-between">
+                    <div className="flex items-center justify-between mb-1">
+                      <div>
+                        <h3 className="text-sm font-extrabold text-[#1E1B3A]">Perkembangan Pencapaian Kompetensi</h3>
+                        <p className="text-[11px] text-gray-400">Proyeksi tonggak keahlian Semester 1–4</p>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full bg-[#D6F2EF] text-[#11645B] text-[10px] font-bold">
+                        Sesuai Jalur
+                      </span>
+                    </div>
+                    <SmoothLineChart unlockedCount={unlockedCompCount} totalCount={competencies.length} />
+                  </div>
+
+                  <div className="lg:col-span-4 bg-white rounded-[18px] p-5 shadow-soft-card border border-[#EFE7F6] flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <h3 className="text-sm font-extrabold text-[#1E1B3A]">Fokus & Tonggak Kompetensi</h3>
+                        <button
+                          onClick={() => setActiveTab('Progres & Kompetensi')}
+                          className="text-xs font-bold text-[#8A63FA] hover:underline cursor-pointer"
+                        >
+                          Semua →
+                        </button>
+                      </div>
+
+                      <div className="space-y-2.5">
+                        {inProgressCourses.map(c => (
+                          <div
+                            key={c.id}
+                            onClick={() => {
+                              setSelectedCourseId(c.id);
+                              setActiveTab('Pohon Keahlian');
+                            }}
+                            className="p-3 rounded-[14px] bg-[#FDF5F3] border border-[#E6DDF5] hover:border-[#8A63FA] flex items-center justify-between cursor-pointer transition"
+                          >
+                            <div>
+                              <div className="text-xs font-extrabold text-[#1E1B3A]">{c.code} — {c.title}</div>
+                              <div className="text-[11px] text-gray-500 mt-0.5">Membuka: Analitik Data (IS302)</div>
+                            </div>
+                            <StatusBadge status="Sedang Diambil" size="xs" />
+                          </div>
+                        ))}
+
+                        <div className="grid grid-cols-1 gap-2 pt-1">
+                          {unlockedCompetencies.slice(0, 3).map(cp => (
+                            <div
+                              key={cp.id}
+                              className={`p-2.5 rounded-[12px] border flex items-center justify-between ${
+                                cp.isUnlocked
+                                  ? 'bg-[#D6F2EF]/45 border-[#9CDCD5] text-[#11645B]'
+                                  : 'bg-gray-50 border-gray-200 text-gray-500'
+                              }`}
+                            >
+                              <span className="text-[11px] font-bold truncate pr-2">{cp.name}</span>
+                              <span className="inline-flex items-center gap-1 text-[10px] font-extrabold">
+                                <Icon name={cp.isUnlocked ? 'unlock' : 'lock'} size={12} />
+                                {cp.isUnlocked ? 'Terbuka' : 'Terkunci'}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* MAHASISWA: POHON KEAHLIAN (HERO VIEW) */}
+            {currentRole === 'Mahasiswa' && activeTab === 'Pohon Keahlian' && (
+              <SkillTreeView
+                courses={courses}
+                tracks={tracks}
+                selectedTrack={selectedTrack}
+                setSelectedTrack={setSelectedTrack}
+                selectedCourseId={selectedCourseId}
+                setSelectedCourseId={setSelectedCourseId}
+                onToggleCourseStatus={handleToggleCourseStatus}
+                showLockReasonsOnNodes={showLockReasonsOnNodes}
+                searchQuery={searchQuery}
+              />
+            )}
+
+            {/* MAHASISWA: JALUR PEMINATAN */}
+            {currentRole === 'Mahasiswa' && activeTab === 'Jalur Peminatan' && (
+              <div className="space-y-5">
+                {/* Banner Penjelasan Mode Eksplorasi */}
+                <div className="bg-white rounded-[16px] p-4 border-l-4 border-[#F28B8B] shadow-soft-card flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-full bg-[#FAD0D0]/60 text-[#C94A4A] flex items-center justify-center flex-shrink-0">
+                    <Icon name="info" size={18} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-extrabold text-[#1E1B3A]">Mode Eksplorasi Simulasi</h3>
+                    <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">
+                      Pemilihan jalur peminatan bersifat <strong>eksplorasi simulasi saja</strong> dan <strong>tidak mengubah data akademik resmi / KRS</strong>. Gunakan fitur ini untuk memetakan mata kuliah Wajib dan Pilihan pada Pohon Keahlian Anda.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Perbandingan 2 Jalur Peminatan */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {Object.values(tracks).map(track => {
+                    const isSelected = selectedTrack === track.id;
+                    const mandatoryList = track.mandatory.map(id => courses.find(c => c.id === id)).filter(Boolean);
+                    const electiveList = track.elective.map(id => courses.find(c => c.id === id)).filter(Boolean);
+                    const allTrackCourses = [...mandatoryList, ...electiveList];
+                    const completedInTrack = allTrackCourses.filter(c => c.status === 'Selesai').length;
+                    const readinessPct = allTrackCourses.length > 0 ? Math.round((completedInTrack / allTrackCourses.length) * 100) : 0;
+
+                    return (
+                      <div
+                        key={track.id}
+                        className={`bg-white rounded-[22px] p-6 transition-all flex flex-col justify-between ${
+                          isSelected
+                            ? 'border-2 border-[#F28B8B] shadow-coral-glow'
+                            : 'border border-[#E6DDF5] shadow-soft-card'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="px-3 py-1 rounded-full bg-[#EFEAFE] text-[#2B1FB8] text-xs font-extrabold">
+                              Jalur Peminatan • Kesiapan {readinessPct}%
+                            </span>
+                            {isSelected && (
+                              <span className="px-3 py-1 rounded-full bg-[#F28B8B] text-white text-xs font-extrabold flex items-center gap-1">
+                                <Icon name="check" size={13} /> Aktif di Pohon Keahlian
+                              </span>
+                            )}
+                          </div>
+
+                          <h2 className="text-xl font-extrabold text-[#1E1B3A] mt-3">{track.name}</h2>
+                          <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">{track.tagline}</p>
+
+                          {/* Profil Lulusan */}
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {track.outcomes.map(role => (
+                              <span key={role} className="px-2.5 py-1 rounded-lg bg-[#FDF5F3] text-[#6E6A85] text-[11px] font-semibold border border-[#EFE7F6]">
+                                {role}
+                              </span>
+                            ))}
+                          </div>
+
+                          {/* Daftar Mata Kuliah Wajib */}
+                          <div className="mt-5">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-xs font-extrabold text-[#1E1B3A] flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#F28B8B]"></span>
+                                Mata Kuliah Wajib ({mandatoryList.length})
+                              </span>
+                            </div>
+                            <div className="space-y-2">
+                              {mandatoryList.map(c => (
+                                <div key={c.id} className="flex items-center justify-between p-2.5 rounded-[12px] bg-[#FDF5F3] border border-[#EFE7F6]">
+                                  <div>
+                                    <span className="text-xs font-bold text-[#2B1FB8] mr-1.5">{c.code}</span>
+                                    <span className="text-xs font-semibold text-[#1E1B3A]">{c.title}</span>
+                                  </div>
+                                  <StatusBadge status={c.status} size="xs" />
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Daftar Mata Kuliah Pilihan */}
+                          <div className="mt-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-xs font-extrabold text-[#1E1B3A] flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full border-2 border-[#F28B8B]"></span>
+                                Mata Kuliah Pilihan ({electiveList.length})
+                              </span>
+                            </div>
+                            <div className="space-y-2">
+                              {electiveList.map(c => (
+                                <div key={c.id} className="flex items-center justify-between p-2.5 rounded-[12px] bg-white border border-dashed border-[#F28B8B]">
+                                  <div>
+                                    <span className="text-xs font-bold text-[#8A63FA] mr-1.5">{c.code}</span>
+                                    <span className="text-xs font-semibold text-[#1E1B3A]">{c.title}</span>
+                                  </div>
+                                  <StatusBadge status={c.status} size="xs" />
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="mt-6 pt-4 border-t border-[#EFE7F6] flex items-center justify-between gap-3">
+                          <div className="text-xs font-bold text-gray-500">
+                            Progres Jalur: <span className="text-[#2B1FB8]">{completedInTrack}/{allTrackCourses.length} Selesai</span>
+                          </div>
+                          <button
+                            onClick={() => {
+                              setSelectedTrack(track.id);
+                              setActiveTab('Pohon Keahlian');
+                              triggerToast(`Jalur "${track.name}" dipilih untuk eksplorasi di Pohon Keahlian.`);
+                            }}
+                            className="px-4 py-2.5 rounded-full bg-[#8A63FA] hover:bg-[#2B1FB8] text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm"
+                          >
+                            <span>Pilih untuk Eksplorasi</span>
+                            <Icon name="arrow-right" size={14} />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* MAHASISWA: PROGRES & KOMPETENSI */}
+            {currentRole === 'Mahasiswa' && activeTab === 'Progres & Kompetensi' && (
+              <div className="space-y-5">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                  <div className="lg:col-span-5">
+                    <HeroStackedDonutCard
+                      completedCount={completedCount}
+                      totalCount={courses.length}
+                      label="Progres Keseluruhan"
+                      subLabel={
+                        <>
+                          <strong className="text-white font-semibold">{completedCount} dari {courses.length}</strong> Mata Kuliah Selesai
+                        </>
+                      }
+                      buttonText="Lihat Pohon Keahlian"
+                      onNavigate={() => setActiveTab('Pohon Keahlian')}
+                    />
+                  </div>
+                  <div className="lg:col-span-7 bg-white rounded-[18px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                    <h3 className="text-base font-extrabold text-[#1E1B3A]">Tonggak Kompetensi ({unlockedCompCount} dari {competencies.length} Terbuka)</h3>
+                    <p className="text-xs text-gray-500 mt-1">
+                      Kompetensi terbuka secara otomatis setelah Anda menyelesaikan mata kuliah prasyarat terkait.
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                      {unlockedCompetencies.map(comp => {
+                        const completedReqs = comp.requiredCourses.filter(id => courses.find(c => c.id === id)?.status === 'Selesai').length;
+                        const compPct = Math.round((completedReqs / comp.requiredCourses.length) * 100);
+                        return (
+                          <div
+                            key={comp.id}
+                            className={`p-3.5 rounded-[14px] border flex flex-col justify-between ${
+                              comp.isUnlocked
+                                ? 'bg-white border-[#8A63FA] shadow-xs'
+                                : 'bg-[#F5F3FA] border-dashed border-gray-300 opacity-90'
+                            }`}
+                          >
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-xs font-extrabold text-[#1E1B3A]">{comp.name}</span>
+                                {comp.isUnlocked ? (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D6F2EF] text-[#11645B]">
+                                    <Icon name="unlock" size={11} /> Terbuka
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-200 text-gray-600">
+                                    <Icon name="lock" size={11} /> Terkunci
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-[11px] text-gray-500 mt-1.5 leading-snug">{comp.description}</p>
+                            </div>
+
+                            <div className="mt-3">
+                              <div className="flex items-center justify-between text-[10px] font-bold text-[#8A63FA] mb-1">
+                                <span>Syarat Matkul: {comp.requiredCourses.join(' & ')}</span>
+                                <span>{compPct}%</span>
+                              </div>
+                              <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                <div
+                                  style={{ width: `${compPct}%` }}
+                                  className={`h-full rounded-full transition-all duration-500 ${
+                                    comp.isUnlocked ? 'bg-[#2B1FB8]' : 'bg-[#8A63FA]'
+                                  }`}
+                                ></div>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Daftar Periksa Peta Studi per Semester */}
+                <div className="bg-white rounded-[18px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                  <h3 className="text-base font-extrabold text-[#1E1B3A] mb-3">Daftar Periksa Mata Kuliah per Semester</h3>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-[#EFE7F6] text-[11px] font-bold uppercase text-gray-400">
+                          <th className="py-2.5 px-3">Kode</th>
+                          <th className="py-2.5 px-3">Nama Mata Kuliah</th>
+                          <th className="py-2.5 px-3">Semester</th>
+                          <th className="py-2.5 px-3">Prasyarat</th>
+                          <th className="py-2.5 px-3">Status</th>
+                          <th className="py-2.5 px-3 text-right">Tindakan</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#F4EFFA] text-xs">
+                        {courses.map(c => (
+                          <tr key={c.id} className="hover:bg-[#FDF5F3]">
+                            <td className="py-3 px-3 font-extrabold text-[#2B1FB8]">{c.code}</td>
+                            <td className="py-3 px-3 font-bold text-[#1E1B3A]">{c.title}</td>
+                            <td className="py-3 px-3 text-gray-500">Semester {c.semester}</td>
+                            <td className="py-3 px-3 text-gray-500">
+                              {c.prerequisites.length > 0 ? c.prerequisites.join(', ') : 'Tidak ada'}
+                            </td>
+                            <td className="py-3 px-3">
+                              <StatusBadge status={c.status} size="xs" />
+                            </td>
+                            <td className="py-3 px-3 text-right">
+                              <button
+                                onClick={() => {
+                                  setSelectedCourseId(c.id);
+                                  setActiveTab('Pohon Keahlian');
+                                }}
+                                className="text-xs font-bold text-[#8A63FA] hover:underline cursor-pointer"
+                              >
+                                Lihat Node →
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ===============================================================
+                PERAN 2: DOSEN / VALIDATOR KURIKULUM
+            =============================================================== */}
+            {currentRole === 'Dosen' && activeTab === 'Dasbor' && (
+              <div className="space-y-5">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                  <div className="lg:col-span-5">
+                    <HeroStackedDonutCard
+                      completedCount={courses.filter(c => c.validationStatus === 'Tervalidasi').length}
+                      totalCount={courses.length}
+                      label="Status Validasi Kurikulum"
+                      subLabel={
+                        <>
+                          <strong className="text-white font-semibold">
+                            {courses.filter(c => c.validationStatus === 'Tervalidasi').length} dari {courses.length}
+                          </strong> Mata Kuliah Tervalidasi
+                        </>
+                      }
+                      buttonText="Tinjau Kurikulum"
+                      onNavigate={() => setActiveTab('Tinjauan Kurikulum')}
+                    />
+                  </div>
+                  <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="bg-white rounded-[14px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                      <div className="text-xs font-semibold text-gray-400">Tervalidasi</div>
+                      <div className="text-2xl font-extrabold text-[#11645B] mt-1 font-display">
+                        {courses.filter(c => c.validationStatus === 'Tervalidasi').length} Matkul
+                      </div>
+                      <div className="text-[11px] font-bold text-[#11645B] mt-1">Siap Tampil ke Mahasiswa</div>
+                    </div>
+                    <div className="bg-white rounded-[14px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                      <div className="text-xs font-semibold text-gray-400">Menunggu Validasi</div>
+                      <div className="text-2xl font-extrabold text-[#8A63FA] mt-1 font-display">
+                        {courses.filter(c => c.validationStatus === 'Menunggu Validasi').length} Matkul
+                      </div>
+                      <div className="text-[11px] font-bold text-[#A12BD0] mt-1">Perlu Pemeriksaan Komite</div>
+                    </div>
+                    <div className="bg-white rounded-[14px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                      <div className="text-xs font-semibold text-gray-400">Perlu Revisi</div>
+                      <div className="text-2xl font-extrabold text-[#C94A4A] mt-1 font-display">
+                        {courses.filter(c => c.validationStatus === 'Perlu Revisi').length} Matkul
+                      </div>
+                      <div className="text-[11px] font-bold text-[#C94A4A] mt-1">Menunggu Perbaikan Admin</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-[18px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                      <h3 className="text-base font-extrabold text-[#1E1B3A]">Antrean Validasi Mata Kuliah</h3>
+                      <p className="text-xs text-gray-500">Periksa rantai prasyarat dan kesesuaian capaian kompetensi Program Studi Sistem Informasi.</p>
+                    </div>
+                    <button
+                      onClick={() => setActiveTab('Tinjauan Kurikulum')}
+                      className="px-4 py-2 rounded-full bg-[#8A63FA] text-white text-xs font-bold hover:bg-[#2B1FB8] transition cursor-pointer"
+                    >
+                      Buka Pohon Tinjauan Kurikulum
+                    </button>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {courses.map(c => (
+                      <div key={c.id} className="p-3.5 rounded-[14px] bg-[#FDF5F3] border border-[#EFE7F6] flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-extrabold text-[#2B1FB8]">{c.code}</span>
+                            <span className="text-sm font-bold text-[#1E1B3A]">{c.title}</span>
+                            <span className="text-[11px] text-gray-400">• Semester {c.semester}</span>
+                          </div>
+                          <p className="text-xs text-gray-500 mt-1">Catatan Validator: "{c.validatorComment}"</p>
+                        </div>
+                        <div className="flex items-center gap-2.5">
+                          <ValidationBadge status={c.validationStatus} />
+                          <button
+                            onClick={() => {
+                              setSelectedCourseId(c.id);
+                              setActiveTab('Tinjauan Kurikulum');
+                            }}
+                            className="px-3 py-1.5 rounded-full bg-white border border-[#8A63FA] text-[#8A63FA] hover:bg-[#8A63FA] hover:text-white text-xs font-bold transition cursor-pointer"
+                          >
+                            Tinjau
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {currentRole === 'Dosen' && activeTab === 'Tinjauan Kurikulum' && (
+              <div className="space-y-5">
+                {(() => {
+                  const targetCourse = courses.find(c => c.id === selectedCourseId) || courses[0];
+                  return (
+                    <div className="bg-white rounded-[18px] p-4 shadow-soft-card border border-[#E6DDF5] flex flex-wrap items-center justify-between gap-4">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-extrabold text-[#2B1FB8]">Meninjau: {targetCourse.code} — {targetCourse.title}</span>
+                          <ValidationBadge status={targetCourse.validationStatus} />
+                        </div>
+                        <p className="text-xs text-gray-500 mt-0.5">Catatan Saat Ini: {targetCourse.validatorComment}</p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <input
+                          type="text"
+                          value={reviewComment}
+                          onChange={(e) => setReviewComment(e.target.value)}
+                          placeholder="Tulis komentar singkat validasi..."
+                          className="px-3.5 py-2 rounded-full bg-[#FDF5F3] border border-[#E6DDF5] text-xs w-60 focus:outline-none focus:border-[#8A63FA]"
+                        />
+                        <button
+                          onClick={() => handleValidateCourse(targetCourse.id, 'Tervalidasi', reviewComment)}
+                          className="px-4 py-2 rounded-full bg-[#2B1FB8] hover:bg-[#11645B] text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                        >
+                          <Icon name="check" size={14} /> Tandai Tervalidasi
+                        </button>
+                        <button
+                          onClick={() => handleValidateCourse(targetCourse.id, 'Perlu Revisi', reviewComment)}
+                          className="px-4 py-2 rounded-full bg-[#F28B8B] hover:bg-[#C94A4A] text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                        >
+                          <Icon name="alert-circle" size={14} /> Perlu Revisi
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                <SkillTreeView
+                  courses={courses}
+                  tracks={tracks}
+                  selectedTrack={selectedTrack}
+                  setSelectedTrack={setSelectedTrack}
+                  selectedCourseId={selectedCourseId}
+                  setSelectedCourseId={setSelectedCourseId}
+                  onToggleCourseStatus={handleToggleCourseStatus}
+                  readOnly={true}
+                  showLockReasonsOnNodes={showLockReasonsOnNodes}
+                  searchQuery={searchQuery}
+                />
+              </div>
+            )}
+
+            {currentRole === 'Dosen' && activeTab === 'Pemetaan Kompetensi' && (
+              <div className="bg-white rounded-[18px] p-6 shadow-soft-card border border-[#EFE7F6] space-y-4">
+                <div>
+                  <h3 className="text-base font-extrabold text-[#1E1B3A]">Matriks Pemetaan Mata Kuliah ↔ Kompetensi</h3>
+                  <p className="text-xs text-gray-500">Verifikasi kesesuaian capaian pembelajaran pada 5 kompetensi utama lulusan.</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {competencies.map(comp => {
+                    const mappedCourses = courses.filter(c => c.competencies.includes(comp.id));
+                    return (
+                      <div key={comp.id} className="p-4 rounded-[16px] bg-[#FDF5F3] border border-[#E6DDF5] flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <h4 className="text-sm font-extrabold text-[#1E1B3A]">{comp.name}</h4>
+                            <ValidationBadge status={comp.validationStatus} />
+                          </div>
+                          <p className="text-xs text-gray-600 mt-1">{comp.description}</p>
+                          <div className="mt-3 flex flex-wrap gap-1.5">
+                            {mappedCourses.map(mc => (
+                              <span key={mc.id} className="px-2.5 py-1 rounded-full bg-white text-[#2B1FB8] border border-[#E6DDF5] text-[11px] font-bold">
+                                {mc.code}: {mc.title}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="mt-4 pt-3 border-t border-[#E6DDF5] flex items-center justify-end gap-2">
+                          <button
+                            onClick={() => handleValidateCompetency(comp.id, 'Tervalidasi')}
+                            className="px-3 py-1 rounded-full bg-[#2B1FB8] text-white text-[11px] font-bold hover:bg-[#8A63FA] transition cursor-pointer"
+                          >
+                            Verifikasi Pemetaan
+                          </button>
+                          <button
+                            onClick={() => handleValidateCompetency(comp.id, 'Perlu Revisi')}
+                            className="px-3 py-1 rounded-full bg-white border border-[#F28B8B] text-[#C94A4A] text-[11px] font-bold hover:bg-[#FAD0D0] transition cursor-pointer"
+                          >
+                            Tandai Perlu Revisi
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* ===============================================================
+                PERAN 3: ADMIN PROGRAM STUDI
+            =============================================================== */}
+            {currentRole === 'Admin' && activeTab === 'Dasbor' && (
+              <div className="space-y-5">
+                {/* Banner Publikasi ke Mahasiswa */}
+                <div
+                  className="rounded-[20px] p-6 text-white flex flex-wrap items-center justify-between gap-4 shadow-soft-card"
+                  style={{ background: 'linear-gradient(135deg, #2B1FB8 0%, #8A63FA 100%)' }}
+                >
+                  <div>
+                    <span className="px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold">
+                      Master Kurikulum • Program Studi Sistem Informasi
+                    </span>
+                    <h2 className="text-xl font-extrabold mt-2">Siap Memublikasikan Pembaruan Peta Kurikulum?</h2>
+                    <p className="text-xs text-white/85 mt-1">
+                      Perubahan pada katalog mata kuliah, rantai prasyarat, dan jalur peminatan langsung tersinkronisasi dengan tampilan Mahasiswa.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => triggerToast('Pembaruan kurikulum berhasil dipublikasikan ke tampilan Mahasiswa (Mode Demo).')}
+                    className="px-5 py-3 rounded-full bg-[#F28B8B] hover:bg-white hover:text-[#2B1FB8] text-white text-xs font-extrabold flex items-center gap-2 transition cursor-pointer shadow-md"
+                  >
+                    <Icon name="upload-cloud" size={16} /> Publikasikan ke Mahasiswa (Demo)
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="bg-white rounded-[14px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                    <div className="text-xs font-semibold text-gray-400">Total Mata Kuliah</div>
+                    <div className="text-2xl font-extrabold text-[#1E1B3A] mt-1 font-display">{courses.length} Mata Kuliah</div>
+                    <div className="text-[11px] font-bold text-[#8A63FA] mt-1">Semester 1 hingga Semester 4</div>
+                  </div>
+                  <div className="bg-white rounded-[14px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                    <div className="text-xs font-semibold text-gray-400">Jalur Peminatan</div>
+                    <div className="text-2xl font-extrabold text-[#1E1B3A] mt-1 font-display">2 Jalur Aktif</div>
+                    <div className="text-[11px] font-bold text-[#A12BD0] mt-1">Data & Analitik • Pengembangan PL</div>
+                  </div>
+                  <div className="bg-white rounded-[14px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                    <div className="text-xs font-semibold text-gray-400">Kelengkapan Validasi</div>
+                    <div className="text-2xl font-extrabold text-[#1E1B3A] mt-1 font-display">
+                      {courses.filter(c => c.validationStatus === 'Tervalidasi').length} / {courses.length} Tervalidasi
+                    </div>
+                    <div className="text-[11px] font-bold text-[#11645B] mt-1">5 Kompetensi Utama Terhubung</div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {currentRole === 'Admin' && activeTab === 'Mata Kuliah' && (
+              <div className="bg-white rounded-[18px] p-5 shadow-soft-card border border-[#EFE7F6]">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h3 className="text-base font-extrabold text-[#1E1B3A]">Katalog Mata Kuliah & Pengelola Data</h3>
+                    <p className="text-xs text-gray-500">Tambah atau ubah rincian mata kuliah dalam kurikulum demo.</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setIsAddCourseModalOpen(true)}
+                      className="px-4 py-2 rounded-full bg-[#8A63FA] hover:bg-[#2B1FB8] text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                    >
+                      <Icon name="plus" size={14} /> + Tambah Mata Kuliah
+                    </button>
+                    <button
+                      onClick={() => triggerToast('Katalog mata kuliah dipublikasikan ke Mahasiswa (Mode Demo).')}
+                      className="px-4 py-2 rounded-full bg-[#F28B8B] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer"
+                    >
+                      Publikasikan ke Mahasiswa (Demo)
+                    </button>
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#EFE7F6] text-[11px] font-bold uppercase text-gray-400">
+                        <th className="py-2.5 px-3">Kode</th>
+                        <th className="py-2.5 px-3">Nama Mata Kuliah</th>
+                        <th className="py-2.5 px-3">Semester</th>
+                        <th className="py-2.5 px-3">Prasyarat</th>
+                        <th className="py-2.5 px-3">Status Validasi</th>
+                        <th className="py-2.5 px-3 text-right">Ubah</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#F4EFFA] text-xs">
+                      {courses
+                        .filter(c =>
+                          searchQuery.trim() === '' ||
+                          c.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          c.title.toLowerCase().includes(searchQuery.toLowerCase())
+                        )
+                        .map(c => (
+                          <tr key={c.id} className="hover:bg-[#FDF5F3]">
+                            <td className="py-3 px-3 font-extrabold text-[#2B1FB8]">{c.code}</td>
+                            <td className="py-3 px-3 font-bold text-[#1E1B3A]">{c.title}</td>
+                            <td className="py-3 px-3">Semester {c.semester}</td>
+                            <td className="py-3 px-3 text-gray-500">
+                              {c.prerequisites.length > 0 ? c.prerequisites.join(', ') : 'Tidak ada'}
+                            </td>
+                            <td className="py-3 px-3">
+                              <ValidationBadge status={c.validationStatus} />
+                            </td>
+                            <td className="py-3 px-3 text-right">
+                              <button
+                                onClick={() => setEditingCourse(c)}
+                                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#EFEAFE] text-[#2B1FB8] hover:bg-[#8A63FA] hover:text-white font-bold transition cursor-pointer"
+                              >
+                                <Icon name="edit" size={12} /> Edit
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {currentRole === 'Admin' && activeTab === 'Prasyarat' && (
+              <div className="bg-white rounded-[18px] p-5 shadow-soft-card border border-[#EFE7F6] space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-extrabold text-[#1E1B3A]">Pengelola Hubungan Prasyarat</h3>
+                    <p className="text-xs text-gray-500">Centang mata kuliah semester sebelumnya yang wajib diselesaikan sebelum mengambil mata kuliah target.</p>
+                  </div>
+                  <button
+                    onClick={() => triggerToast('Pembaruan grafik prasyarat dipublikasikan ke Pohon Keahlian Mahasiswa (Mode Demo).')}
+                    className="px-4 py-2 rounded-full bg-[#8A63FA] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Publikasikan ke Mahasiswa (Demo)
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {courses.filter(c => c.semester > 1).map(target => {
+                    const eligiblePrereqs = courses.filter(p => p.semester < target.semester);
+                    return (
+                      <div key={target.id} className="p-4 rounded-[16px] bg-[#FDF5F3] border border-[#E6DDF5]">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-extrabold text-[#2B1FB8]">
+                            {target.code} — {target.title} (Sem {target.semester})
+                          </span>
+                          <StatusBadge status={target.status} size="xs" />
+                        </div>
+                        <div className="text-[11px] text-gray-500 mt-1 mb-2.5">
+                          Pilih mata kuliah prasyarat dari semester lebih awal (bebas siklus):
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {eligiblePrereqs.map(p => {
+                            const active = target.prerequisites.includes(p.id);
+                            return (
+                              <button
+                                key={p.id}
+                                onClick={() => handleTogglePrereq(target.id, p.id)}
+                                className={`px-2.5 py-1 rounded-full text-xs font-bold border transition cursor-pointer flex items-center gap-1 ${
+                                  active
+                                    ? 'bg-[#2B1FB8] text-white border-[#2B1FB8]'
+                                    : 'bg-white text-gray-600 border-gray-300 hover:border-[#8A63FA]'
+                                }`}
+                              >
+                                <Icon name={active ? 'check' : 'plus'} size={12} />
+                                {p.code} • {p.title}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {currentRole === 'Admin' && activeTab === 'Jalur & Kompetensi' && (
+              <div className="bg-white rounded-[18px] p-5 shadow-soft-card border border-[#EFE7F6] space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-extrabold text-[#1E1B3A]">Penugasan Jalur Peminatan (Wajib vs. Pilihan) & Kompetensi</h3>
+                    <p className="text-xs text-gray-500">Atur peran setiap mata kuliah pada jalur Data & Analitik serta Pengembangan Perangkat Lunak.</p>
+                  </div>
+                  <button
+                    onClick={() => triggerToast('Pengaturan Jalur & Kompetensi dipublikasikan ke Mahasiswa (Mode Demo).')}
+                    className="px-4 py-2 rounded-full bg-[#F28B8B] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Publikasikan ke Mahasiswa (Demo)
+                  </button>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#EFE7F6] text-[11px] font-bold uppercase text-gray-400">
+                        <th className="py-2.5 px-3">Mata Kuliah</th>
+                        <th className="py-2.5 px-3">Jalur Data & Analitik</th>
+                        <th className="py-2.5 px-3">Jalur Pengembangan Perangkat Lunak</th>
+                        <th className="py-2.5 px-3">Kompetensi Terkait</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#F4EFFA] text-xs">
+                      {courses.map(c => {
+                        const daRole = tracks['Data & Analitik'].mandatory.includes(c.id)
+                          ? 'Wajib'
+                          : tracks['Data & Analitik'].elective.includes(c.id)
+                          ? 'Pilihan'
+                          : 'Tidak Termasuk';
+                        const sdRole = tracks['Pengembangan Perangkat Lunak'].mandatory.includes(c.id)
+                          ? 'Wajib'
+                          : tracks['Pengembangan Perangkat Lunak'].elective.includes(c.id)
+                          ? 'Pilihan'
+                          : 'Tidak Termasuk';
+
+                        return (
+                          <tr key={c.id} className="hover:bg-[#FDF5F3]">
+                            <td className="py-3 px-3 font-bold text-[#1E1B3A]">
+                              <span className="text-[#2B1FB8] mr-1.5">{c.code}</span>{c.title}
+                            </td>
+                            <td className="py-3 px-3">
+                              <select
+                                value={daRole}
+                                onChange={(e) => handleToggleTrackAssignment('Data & Analitik', c.id, e.target.value)}
+                                className="px-2.5 py-1 rounded-full bg-white border border-[#E6DDF5] text-xs font-bold text-[#1E1B3A]"
+                              >
+                                <option value="Tidak Termasuk">Tidak Termasuk</option>
+                                <option value="Wajib">Wajib</option>
+                                <option value="Pilihan">Pilihan</option>
+                              </select>
+                            </td>
+                            <td className="py-3 px-3">
+                              <select
+                                value={sdRole}
+                                onChange={(e) => handleToggleTrackAssignment('Pengembangan Perangkat Lunak', c.id, e.target.value)}
+                                className="px-2.5 py-1 rounded-full bg-white border border-[#E6DDF5] text-xs font-bold text-[#1E1B3A]"
+                              >
+                                <option value="Tidak Termasuk">Tidak Termasuk</option>
+                                <option value="Wajib">Wajib</option>
+                                <option value="Pilihan">Pilihan</option>
+                              </select>
+                            </td>
+                            <td className="py-3 px-3 text-gray-600">{c.competencies.join(', ')}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* ===============================================================
+                HALAMAN PENGATURAN (Tersedia untuk Semua Peran)
+            =============================================================== */}
+            {activeTab === 'Pengaturan' && (
+              <div className="max-w-2xl bg-white rounded-[20px] p-6 shadow-soft-card border border-[#EFE7F6] space-y-5">
+                <div>
+                  <h3 className="text-base font-extrabold text-[#1E1B3A]">Pengaturan Prototipe & Tampilan</h3>
+                  <p className="text-xs text-gray-500 mt-0.5">Kelola preferensi tampilan Pohon Keahlian dan kembalikan data kurikulum sampel.</p>
+                </div>
+
+                <div className="p-4 rounded-[14px] bg-[#FDF5F3] border border-[#EFE7F6] space-y-1.5">
+                  <div className="text-xs font-bold text-[#2B1FB8]">Profil Pengguna Demo Aktif</div>
+                  <div className="text-sm font-extrabold text-[#1E1B3A]">{roleProfile.name}</div>
+                  <div className="text-xs text-gray-500">{roleProfile.subtitle} • Tim CAH SIP (STACK 2026)</div>
+                </div>
+
+                <div className="flex items-center justify-between py-2">
+                  <div>
+                    <div className="text-xs font-bold text-[#1E1B3A]">Tampilkan Alasan Terkunci Langsung di Node</div>
+                    <div className="text-[11px] text-gray-500">Menampilkan syarat pembuka langsung pada kartu mata kuliah berstatus Terkunci</div>
+                  </div>
+                  <button
+                    onClick={() => setShowLockReasonsOnNodes(v => !v)}
+                    className={`w-12 h-6 rounded-full p-1 transition cursor-pointer ${
+                      showLockReasonsOnNodes ? 'bg-[#8A63FA]' : 'bg-gray-300'
+                    }`}
+                  >
+                    <div
+                      className={`w-4 h-4 rounded-full bg-white transition-transform ${
+                        showLockReasonsOnNodes ? 'translate-x-6' : 'translate-x-0'
+                      }`}
+                    ></div>
+                  </button>
+                </div>
+
+                <div className="pt-4 border-t border-[#EFE7F6] flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-bold text-[#1E1B3A]">Reset ke Data Demo</div>
+                    <div className="text-[11px] text-gray-500">Mengembalikan progres Alex Morgan ke kondisi awal (2 dari 8 mata kuliah selesai / 25%)</div>
+                  </div>
+                  <button
+                    onClick={handleResetDemo}
+                    className="px-4 py-2 rounded-full bg-[#FAD0D0] hover:bg-[#F28B8B] text-[#9E2A2B] hover:text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                  >
+                    <Icon name="refresh" size={14} /> Reset ke Data Demo
+                  </button>
+                </div>
+              </div>
+            )}
+          </main>
+
+          {/* =================================================================
+              MODAL TAMBAH / EDIT MATA KULIAH (ADMIN PROGRAM STUDI)
+          ================================================================= */}
+          {(editingCourse || isAddCourseModalOpen) && (
+            <CourseModal
+              initialCourse={editingCourse}
+              allCompetencies={competencies}
+              onClose={() => {
+                setEditingCourse(null);
+                setIsAddCourseModalOpen(false);
+              }}
+              onSave={handleSaveCourse}
+            />
+          )}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // KOMPONEN MODAL EDITOR MATA KULIAH
+    // =========================================================================
+    const CourseModal = ({ initialCourse, allCompetencies, onClose, onSave }) => {
+      const isEdit = Boolean(initialCourse);
+      const [code, setCode] = useState(initialCourse?.code || 'IS402');
+      const [title, setTitle] = useState(initialCourse?.title || '');
+      const [semester, setSemester] = useState(initialCourse?.semester || 4);
+      const [credits, setCredits] = useState(initialCourse?.credits || 3);
+      const [description, setDescription] = useState(initialCourse?.description || '');
+      const [validationStatus, setValidationStatus] = useState(initialCourse?.validationStatus || 'Tervalidasi');
+      const [selectedComps, setSelectedComps] = useState(initialCourse?.competencies || ['Pengembangan Perangkat Lunak']);
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!code.trim() || !title.trim()) return;
+        onSave({
+          ...(initialCourse || {}),
+          id: initialCourse?.id || code.trim().toUpperCase(),
+          code: code.trim().toUpperCase(),
+          title: title.trim(),
+          semester: Number(semester),
+          credits: Number(credits),
+          prerequisites: initialCourse?.prerequisites || [],
+          description: description.trim() || 'Deskripsi silabus mata kuliah program studi Sistem Informasi.',
+          validationStatus,
+          competencies: selectedComps,
+        });
+      };
+
+      const toggleComp = (compName) => {
+        setSelectedComps(prev =>
+          prev.includes(compName) ? prev.filter(c => c !== compName) : [...prev, compName]
+        );
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 bg-[#1E1B3A]/45 backdrop-blur-xs flex items-center justify-center p-4">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white rounded-[24px] max-w-md w-full p-6 border-2 border-[#8A63FA] shadow-2xl space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-extrabold text-[#1E1B3A]">
+                {isEdit ? `Edit Mata Kuliah: ${initialCourse.code}` : 'Tambah Mata Kuliah Demo'}
+              </h3>
+              <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-700 cursor-pointer">
+                <Icon name="x" size={18} />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+              <div>
+                <label className="block text-[11px] font-bold text-gray-500 mb-1">Kode</label>
+                <input
+                  type="text"
+                  value={code}
+                  disabled={isEdit}
+                  onChange={e => setCode(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#FDF5F3] border border-[#E6DDF5] text-xs font-bold"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-gray-500 mb-1">Semester</label>
+                <select
+                  value={semester}
+                  onChange={e => setSemester(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#FDF5F3] border border-[#E6DDF5] text-xs font-bold"
+                >
+                  <option value={1}>Semester 1</option>
+                  <option value={2}>Semester 2</option>
+                  <option value={3}>Semester 3</option>
+                  <option value={4}>Semester 4</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-gray-500 mb-1">Bobot SKS</label>
+                <input
+                  type="number"
+                  min="1"
+                  max="6"
+                  value={credits}
+                  onChange={e => setCredits(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-[#FDF5F3] border border-[#E6DDF5] text-xs font-bold"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-gray-500 mb-1">Nama Mata Kuliah</label>
+              <input
+                type="text"
+                value={title}
+                onChange={e => setTitle(e.target.value)}
+                placeholder="Contoh: Arsitektur Sistem Awan"
+                className="w-full px-3 py-2 rounded-xl bg-[#FDF5F3] border border-[#E6DDF5] text-xs font-semibold"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-gray-500 mb-1">Status Validasi Data</label>
+              <select
+                value={validationStatus}
+                onChange={e => setValidationStatus(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-[#FDF5F3] border border-[#E6DDF5] text-xs font-bold"
+              >
+                <option value="Tervalidasi">Tervalidasi</option>
+                <option value="Menunggu Validasi">Menunggu Validasi</option>
+                <option value="Perlu Revisi">Perlu Revisi</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-gray-500 mb-1">Deskripsi Singkat</label>
+              <textarea
+                rows="2"
+                value={description}
+                onChange={e => setDescription(e.target.value)}
+                placeholder="Ringkasan materi perkuliahan..."
+                className="w-full px-3 py-2 rounded-xl bg-[#FDF5F3] border border-[#E6DDF5] text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-gray-500 mb-1">Kompetensi Terkait</label>
+              <div className="flex flex-wrap gap-1.5">
+                {allCompetencies.map(cp => {
+                  const active = selectedComps.includes(cp.id);
+                  return (
+                    <button
+                      type="button"
+                      key={cp.id}
+                      onClick={() => toggleComp(cp.id)}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer ${
+                        active
+                          ? 'bg-[#8A63FA] text-white border-[#8A63FA]'
+                          : 'bg-[#FDF5F3] text-gray-600 border-[#E6DDF5]'
+                      }`}
+                    >
+                      {cp.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 rounded-full bg-gray-100 text-gray-600 text-xs font-bold cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-full bg-[#2B1FB8] hover:bg-[#8A63FA] text-white text-xs font-bold cursor-pointer"
+              >
+                Simpan Mata Kuliah
+              </button>
+            </div>
+          </form>
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
