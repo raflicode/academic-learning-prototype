@@ -17,7 +17,8 @@ window.AppUtils = (function () {
     if (!isoString) return '-';
     try {
       const d = new Date(isoString);
-      return d.toLocaleString('id-ID', {
+      const locale = window.AppI18n && window.AppI18n.getLanguage() === 'en' ? 'en-US' : 'id-ID';
+      return d.toLocaleString(locale, {
         day: '2-digit',
         month: 'short',
         year: 'numeric',

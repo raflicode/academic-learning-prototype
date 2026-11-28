@@ -30,6 +30,7 @@ window.AppController = (function () {
   };
 
   function init() {
+    window.AppI18n.init();
     window.AppState.init();
     window.AuthController.init();
     window.LearningResourceDrawer.init();
@@ -53,6 +54,7 @@ window.AppController = (function () {
     });
 
     renderApp();
+    window.addEventListener('academic-language-change', renderApp);
   }
 
   function navigateTo(pageId) {
@@ -169,6 +171,9 @@ window.AppController = (function () {
     if (currentPage === 'dashboard') {
       animateDashboardStats(container);
     }
+
+    window.AppI18n.apply(document.body);
+    window.AppI18n.apply(document.querySelector('title'));
   }
 
   function animateDashboardStats(container) {
